@@ -25,7 +25,7 @@ export default function Hero() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
-        backgroundImage: "url('/hero-bg.jpg')",
+        backgroundImage: `url(${import.meta.env.BASE_URL}hero-bg.jpg)`,
         backgroundSize: "cover",
         backgroundPosition: "center 50%",
         backgroundColor: C.night,
