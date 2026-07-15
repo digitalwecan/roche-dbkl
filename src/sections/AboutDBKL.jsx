@@ -2,39 +2,28 @@ import React, { useRef, useState, useEffect } from "react";
 import { C, FONT } from "../theme/theme.js";
 import { useReveal } from "../components/shared.jsx";
 
-/* ── Kartice — trougao sa više prostora u centru za CTA ── */
 const CARDS = [
   {
     title: "Šta je DBKL?",
     text: "Difuzni B-krupnoćelijski limfom je najčešći agresivni oblik limfoma — raka limfnog sistema. Razvija se brzo, ali je potencijalno izlečiv kada se reaguje na vreme.",
-    pos: { top: 0, left: 400, rotate: -1.5 },
+    rotate: -1.5,
     bg: "#E2F2A8",
-    dots: [{ top: 185, left: 696, delay: 0 }],
   },
   {
     title: "Zašto je agresivan?",
     text: "„Agresivan\" znači da bolest brzo napreduje. Upravo zato ne ostavlja prostor za čekanje — odlaganje smanjuje šansu za trajan oporavak.",
-    pos: { top: 430, left: 10, rotate: 1.8 },
+    rotate: 1.8,
     bg: "#F4DEC4",
-    dots: [
-      { top: 454, left: 307, delay: 0 },
-      { top: 482, left: 307, delay: 0.8 },
-    ],
   },
   {
     title: "Zašto je prvi trenutak presudan?",
     text: "Prva linija terapije je momenat sa najvećom šansom. Adekvatan početak čuva kvalitet života i smanjuje potrebu za kompleksnijim, kasnijim lečenjem.",
-    pos: { top: 430, left: 790, rotate: -1.2 },
+    rotate: -1.2,
     bg: "#E6E0D6",
-    dots: [
-      { top: 454, left: 782, delay: 0 },
-      { top: 482, left: 782, delay: 0.6 },
-      { top: 510, left: 782, delay: 1.2 },
-    ],
   },
 ];
 
-function InfoCard({ title, text, pos, bg }) {
+function InfoCard({ title, text, bg, rotate }) {
   const ref = useRef(null);
   const [dx, setDx] = useState(0);
   const [dy, setDy] = useState(0);
@@ -45,43 +34,55 @@ function InfoCard({ title, text, pos, bg }) {
       className="dbkl-card"
       onMouseMove={(e) => {
         const r = ref.current.getBoundingClientRect();
-        setDx(-(e.clientX - r.left - r.width / 2) * 0.06);
-        setDy(-(e.clientY - r.top  - r.height / 2) * 0.06);
+        setDx(-(e.clientX - r.left - r.width / 2) * 0.05);
+        setDy(-(e.clientY - r.top  - r.height / 2) * 0.05);
       }}
       onMouseLeave={() => { setDx(0); setDy(0); }}
       style={{
-        position: "absolute",
-        top: pos.top, left: pos.left, width: 300,
-        transform: `translate(${dx}px, ${dy}px) rotate(${pos.rotate}deg)`,
+        transform: `translate(${dx}px, ${dy}px) rotate(${rotate}deg)`,
         transition: "transform 0.42s cubic-bezier(.2,.7,.2,1)",
         background: bg,
-        borderRadius: 20,
-        padding: "28px 30px",
-        boxShadow: "0 10px 44px rgba(122,90,67,.14)",
-        cursor: "default", zIndex: 2,
+        borderRadius: 24,
+        padding: "36px 32px",
+        boxShadow: "0 12px 48px rgba(122,90,67,.13)",
+        cursor: "default",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      <h3 style={{ fontFamily: FONT.serif, fontSize: 22, fontWeight: 700, color: C.brown, lineHeight: 1.25 }}>
+      <h3 style={{ fontFamily: FONT.serif, fontSize: 24, fontWeight: 700, color: C.brown, lineHeight: 1.25 }}>
         {title}
       </h3>
-      <p style={{ fontSize: 15.5, lineHeight: 1.65, color: C.ink, marginTop: 12, opacity: 0.82 }}>
+      <p style={{ fontSize: 16, lineHeight: 1.7, color: C.ink, marginTop: 16, opacity: 0.82, flex: 1 }}>
         {text}
       </p>
     </div>
   );
 }
 
-/* ── Put pacijenta — SVG animacija ── */
+/* Tooltip podaci za svaki čvor */
+const TOOLTIPS = {
+  diag:  { x: 10,  y: 82,  text: "Pacijent dobija dijagnozu DBKL. Od ovog trenutka brzina reakcije počinje da odlučuje o ishodu lečenja." },
+  line1: { x: 330, y: 82,  text: "Ključni momenat — izbor terapije ovde najviše utiče na konačni ishod. Odlaganje ili loš izbor smanjuje šanse." },
+  rem:   { x: 848, y: 108, text: "Pravovremeno i savremeno lečenje otvara put ka dugotrajnoj remisiji i normalnom kvalitetu života." },
+  rel:   { x: 848, y: 175, text: "Neadekvatna terapija povećava rizik od relapsa — bolest se vraća teža i otpornija na lečenje." },
+};
+
+/*
+  ViewBox: 1200 × 340, srednja linija y=170.
+  Razcep počinje odmah na čvoru "Prva linija terapije" (x=460).
+  Remisija: y = 170 - 90 = 80  (gore)
+  Relaps:   y = 170 + 90 = 260 (dole) — ista apsolutna udaljenost od centra
+*/
 function PatientPath({ shown }) {
   const mainRef  = useRef(null);
   const upRef    = useRef(null);
   const downRef  = useRef(null);
   const animated = useRef(false);
+  const [hovered, setHovered] = useState(null);
 
-  /* refs za postepeno pojavljivanje checkpoint-ova */
   const diagRef  = useRef(null);
   const line1Ref = useRef(null);
-  const forkRef  = useRef(null);
   const remRef   = useRef(null);
   const relRef   = useRef(null);
 
@@ -89,7 +90,6 @@ function PatientPath({ shown }) {
     if (!shown || animated.current) return;
     animated.current = true;
 
-    /* animira crtanje putanje */
     const draw = (ref, delay, dur) => {
       const el = ref.current;
       if (!el) return;
@@ -97,120 +97,125 @@ function PatientPath({ shown }) {
       el.style.strokeDasharray  = String(len);
       el.style.strokeDashoffset = String(len);
       setTimeout(() => {
-        el.style.transition      = `stroke-dashoffset ${dur}ms cubic-bezier(.4,0,.2,1)`;
+        el.style.transition       = `stroke-dashoffset ${dur}ms cubic-bezier(.4,0,.2,1)`;
         el.style.strokeDashoffset = "0";
       }, delay);
     };
 
-    /* pojavljuje grupu (node + label) */
     const reveal = (ref, delay) => {
-      setTimeout(() => {
-        if (ref.current) ref.current.style.opacity = "1";
-      }, delay);
+      setTimeout(() => { if (ref.current) ref.current.style.opacity = "1"; }, delay);
     };
 
-    /* Glavna linija: M 170,135 → L 820,135, dužina ≈ 650px, dur 1300ms, start delay 200ms */
-    draw(mainRef, 200, 1300);
-    draw(upRef,   1400, 900);   /* Remisija */
-    draw(downRef, 1400, 600);   /* Relaps */
+    draw(mainRef,  200,  900);   /* Dijagnoza → Prva linija */
+    draw(upRef,   1100, 1000);   /* → Remisija */
+    draw(downRef, 1100,  800);   /* → Relaps   */
 
-    /* Checkpoint-ovi prate kako linija stiže do tih x pozicija */
-    const mainDur = 1300, mainStart = 200, mainLen = 650;
-    const pct = (x) => (x - 170) / mainLen;
-
-    reveal(diagRef,  mainStart + pct(170) * mainDur);         /* x=170 — odmah */
-    reveal(line1Ref, mainStart + pct(460) * mainDur);         /* x=460 ≈ 780ms */
-    reveal(forkRef,  mainStart + mainDur);                    /* x=820 ≈ 1500ms */
-    reveal(relRef,   1400 + 600);                             /* kraj Relaps ≈ 2000ms */
-    reveal(remRef,   1400 + 900);                             /* kraj Remisija ≈ 2300ms */
+    reveal(diagRef,  300);
+    reveal(line1Ref, 1050);
+    reveal(remRef,   2100);
+    reveal(relRef,   1900);
   }, [shown]);
 
   const serif = FONT.serif;
+  const tip   = hovered ? TOOLTIPS[hovered] : null;
 
   return (
-    /*
-      viewBox 1200 × 280, srednja linija na y=140.
-      Remisija: +95px gore → y=45   (simetrično)
-      Relaps:   +95px dole → y=235  (simetrično)
-    */
-    <svg viewBox="0 0 1200 280" style={{ display: "block", width: "100%" }} fill="none">
+    <svg viewBox="0 0 1200 340" style={{ display: "block", width: "100%", overflow: "visible" }} fill="none">
 
       {/* ── Putanje ── */}
       <path ref={mainRef}
-        d="M 170,140 L 820,140"
+        d="M 140,170 L 460,170"
         stroke={C.lime} strokeWidth="1.5" strokeLinecap="round"
       />
+      {/* Razcep kreće odmah od čvora Prve linije (x=460) */}
       <path ref={upRef}
-        d="M 820,140 C 910,140 960,45 1200,45"
+        d="M 460,170 C 650,170 820,80 1100,80"
         stroke={C.lime} strokeWidth="1.5" strokeLinecap="round"
       />
       <path ref={downRef}
-        d="M 820,140 C 910,140 960,235 1068,235"
+        d="M 460,170 C 650,170 820,260 1100,260"
         stroke={C.beige} strokeWidth="1.2" strokeLinecap="round"
       />
 
       {/* ── Dijagnoza ── */}
-      <g ref={diagRef} style={{ opacity: 0, transition: "opacity 0.5s ease" }}>
-        <circle cx="170" cy="140" r="9" fill={C.brown} />
-        <text x="170" y="113" textAnchor="middle"
-          fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
+      <g ref={diagRef} style={{ opacity: 0, transition: "opacity 0.5s ease", cursor: "pointer" }}
+        onMouseEnter={() => setHovered("diag")} onMouseLeave={() => setHovered(null)}>
+        <circle cx="140" cy="170" r="22" fill="transparent" />
+        <circle cx="140" cy="170" r="9" fill={C.brown}
+          style={{ filter: hovered === "diag" ? "drop-shadow(0 0 8px rgba(122,90,67,.85))" : "none", transition: "filter .2s" }} />
+        <text x="140" y="143" textAnchor="middle" fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
           Dijagnoza
         </text>
       </g>
 
       {/* ── Prva linija terapije ── */}
-      <g ref={line1Ref} style={{ opacity: 0, transition: "opacity 0.5s ease" }}>
-        <circle cx="460" cy="140" r="9" fill={C.brown} />
-        <text x="460" y="102" textAnchor="middle"
-          fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
+      <g ref={line1Ref} style={{ opacity: 0, transition: "opacity 0.5s ease", cursor: "pointer" }}
+        onMouseEnter={() => setHovered("line1")} onMouseLeave={() => setHovered(null)}>
+        <circle cx="460" cy="170" r="22" fill="transparent" />
+        <circle cx="460" cy="170" r="9" fill={C.brown}
+          style={{ filter: hovered === "line1" ? "drop-shadow(0 0 8px rgba(122,90,67,.85))" : "none", transition: "filter .2s" }} />
+        <text x="460" y="130" textAnchor="middle" fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
           Prva linija
         </text>
-        <text x="460" y="124" textAnchor="middle"
-          fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
+        <text x="460" y="152" textAnchor="middle" fontFamily={serif} fontSize="18" fontWeight="700" fill={C.brown}>
           terapije
         </text>
       </g>
 
-      {/* ── Fork čvor ── */}
-      <g ref={forkRef} style={{ opacity: 0, transition: "opacity 0.4s ease" }}>
-        <circle cx="820" cy="140" r="5" fill={C.lime} fillOpacity="0.5" />
-      </g>
-
-      {/* ── Remisija ── */}
-      <g ref={remRef} style={{ opacity: 0, transition: "opacity 0.6s ease" }}>
-        <circle cx="1196" cy="45" r="22" fill={C.lime} fillOpacity="0.1"  />
-        <circle cx="1196" cy="45" r="14" fill={C.lime} fillOpacity="0.25" />
-        <circle cx="1196" cy="45" r="9"  fill={C.lime} />
-        <text x="1110" y="22" textAnchor="middle"
-          fontFamily={serif} fontSize="18" fontWeight="700" fill={C.limeDeep}>
+      {/* ── Remisija (gore, y=80) ── */}
+      <g ref={remRef} style={{ opacity: 0, transition: "opacity 0.6s ease", cursor: "pointer" }}
+        onMouseEnter={() => setHovered("rem")} onMouseLeave={() => setHovered(null)}>
+        <circle cx="1100" cy="80" r="26" fill={C.lime} fillOpacity="0.1" />
+        <circle cx="1100" cy="80" r="16" fill={C.lime} fillOpacity="0.25" />
+        <circle cx="1100" cy="80" r="9"  fill={C.lime}
+          style={{ filter: hovered === "rem" ? "drop-shadow(0 0 12px rgba(168,211,0,.9))" : "none", transition: "filter .2s" }} />
+        <text x="990" y="50" textAnchor="middle" fontFamily={serif} fontSize="18" fontWeight="700" fill={C.limeDeep}>
           Remisija
         </text>
       </g>
 
-      {/* ── Relaps ── */}
-      <g ref={relRef} style={{ opacity: 0, transition: "opacity 0.5s ease" }}>
-        <circle cx="1068" cy="235" r="9" fill={C.beige} />
-        <circle cx="1068" cy="235" r="5" fill={C.brown} fillOpacity="0.5" />
-        <text x="1068" y="212" textAnchor="middle"
-          fontFamily={serif} fontSize="17" fontWeight="600" fill={C.brown} fillOpacity="0.65">
+      {/* ── Relaps (dole, y=260) — ista udaljenost od centra kao Remisija ── */}
+      <g ref={relRef} style={{ opacity: 0, transition: "opacity 0.5s ease", cursor: "pointer" }}
+        onMouseEnter={() => setHovered("rel")} onMouseLeave={() => setHovered(null)}>
+        <circle cx="1100" cy="260" r="22" fill="transparent" />
+        <circle cx="1100" cy="260" r="9" fill={C.beige}
+          style={{ filter: hovered === "rel" ? "drop-shadow(0 0 8px rgba(217,199,174,.85))" : "none", transition: "filter .2s" }} />
+        <circle cx="1100" cy="260" r="5" fill={C.brown} fillOpacity="0.5" style={{ pointerEvents: "none" }} />
+        <text x="990" y="294" textAnchor="middle" fontFamily={serif} fontSize="17" fontWeight="600" fill={C.brown} fillOpacity="0.65">
           Relaps
         </text>
       </g>
 
+      {/* ── Hover tooltip ── */}
+      {tip && (
+        <g key={hovered} className="path-tooltip" style={{ pointerEvents: "none" }}>
+          <rect x={tip.x} y={tip.y} width={234} height={84} rx="10"
+            fill={C.brown} fillOpacity="0.82" />
+          <foreignObject x={tip.x + 14} y={tip.y + 11} width={206} height={64}>
+            <div style={{
+              fontSize: 11.5,
+              lineHeight: 1.6,
+              color: C.cream,
+              fontFamily: FONT.sans,
+              opacity: 0.92,
+            }}>
+              {tip.text}
+            </div>
+          </foreignObject>
+        </g>
+      )}
     </svg>
   );
 }
 
-/* ── Glavna komponenta ── */
 export default function AboutDBKL() {
   const [pathRef, pathShown] = useReveal();
 
   return (
     <>
       {/* ════ Deo 1: Kartice ════ */}
-      <section id="o-bolesti" style={{ background: C.cream, overflow: "hidden" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "90px 24px 100px" }}>
-
+      <section id="o-bolesti" style={{ background: C.cream }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "90px 40px 100px" }}>
           <h2 style={{
             fontFamily: FONT.serif, fontWeight: 700,
             fontSize: 56, lineHeight: 1.05,
@@ -221,60 +226,24 @@ export default function AboutDBKL() {
           </h2>
 
           <div className="dbkl-cards">
-
-            {/* Koncentrične kružnice */}
-            <svg
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0 }}
-              viewBox="0 0 1100 700"
-              fill="none"
-            >
-              {[100, 200, 300, 400, 500, 620].map(r => (
-                <circle key={r} cx="550" cy="350"
-                  r={r} stroke="rgba(122,90,67,0.08)" strokeWidth="0.8"
-                />
-              ))}
-            </svg>
-
-            {/* Pulsne tačke */}
-            {CARDS.flatMap((card, ci) =>
-              card.dots.map((dot, di) => (
-                <div
-                  key={`${ci}-${di}`}
-                  className="pulse-dot"
-                  style={{ top: dot.top, left: dot.left, animationDelay: `${dot.delay}s` }}
-                />
-              ))
-            )}
-
-            {/* Kartice */}
             {CARDS.map((card, i) => <InfoCard key={i} {...card} />)}
+          </div>
 
-            {/* CTA u centru trougla — pozicioniran između vrha i osnove */}
-            <div style={{
-              position: "absolute", top: 295, left: 0, right: 0,
-              display: "flex", justifyContent: "center", zIndex: 1,
+          <div style={{ textAlign: "center", marginTop: 48 }}>
+            <a href="#argument" className="btn-primary" style={{
+              background: C.lime, color: C.ink, fontWeight: 700,
+              fontSize: 16, padding: "15px 32px", borderRadius: 999,
+              display: "inline-block",
+              boxShadow: "0 6px 24px rgba(168,211,0,.35)",
             }}>
-              <a
-                href="#argument"
-                className="btn-primary"
-                style={{
-                  background: C.lime, color: C.ink, fontWeight: 700,
-                  fontSize: 16, padding: "15px 32px", borderRadius: 999,
-                  display: "inline-block",
-                  boxShadow: "0 6px 24px rgba(168,211,0,.35)",
-                }}
-              >
-                Pogledaj šta to znači u brojkama →
-              </a>
-            </div>
-
+              Pogledaj šta to znači u brojkama →
+            </a>
           </div>
         </div>
       </section>
 
       {/* ════ Deo 2: Put pacijenta ════ */}
       <section style={{ background: "#fff", borderTop: `1px solid ${C.beige}`, overflow: "hidden" }}>
-
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px 0" }}>
           <h2 style={{
             fontFamily: FONT.serif, fontWeight: 700,
@@ -297,7 +266,6 @@ export default function AboutDBKL() {
         <div ref={pathRef} style={{ padding: "64px 0 88px" }}>
           <PatientPath shown={pathShown} />
         </div>
-
       </section>
     </>
   );

@@ -5,7 +5,6 @@ import Header from "./sections/Header.jsx";
 import Hero from "./sections/Hero.jsx";
 import Urgency from "./sections/Urgency.jsx";
 import AboutDBKL from "./sections/AboutDBKL.jsx";
-import Argument from "./sections/Argument.jsx";
 import Testimonials from "./sections/Testimonials.jsx";
 import GreenLight from "./sections/GreenLight.jsx";
 import Resources from "./sections/Resources.jsx";
@@ -19,7 +18,6 @@ export default function App() {
       <Hero />
       <Urgency />
       <AboutDBKL />
-      <Argument />
       <Testimonials />
       <GreenLight />
       <Resources />
