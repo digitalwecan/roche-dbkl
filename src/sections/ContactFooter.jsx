@@ -9,8 +9,8 @@ export default function ContactFooter() {
           <div>
             <h2 style={{ fontFamily: FONT.serif, fontSize: 34, fontWeight: 700, color: C.cream }}>Kontakt</h2>
             <p style={{ fontSize: 16, lineHeight: 1.6, color: "rgba(243,235,221,.82)", marginTop: 14, maxWidth: 460 }}>
-              Kampanju sprovodi Institut za primenu inovacionih praksi (IPIP), u saradnji
-              sa udruženjem LIPA.
+              Kampanju sprovodi Institut za primenu inovacionih praksi (IPIP), u podršku
+              kompanije Roche Srbija.
             </p>
             <p style={{ fontSize: 15, color: C.beige, marginTop: 16 }}>
               Za medije: <span style={{ color: C.lime }}>press@ — placeholder</span><br />
