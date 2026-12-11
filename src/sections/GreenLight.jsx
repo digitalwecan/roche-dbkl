@@ -1,155 +1,111 @@
 import React, { useState } from "react";
-import { C, FONT } from "../theme/theme.js";
-import { Input, ShareBtn, Ribbon } from "../components/shared.jsx";
+import { C } from "../theme/theme.js";
+import { Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
 
-export default function GreenLight() {
+export default function GreenLight({ count, onLight }) {
   const [lit, setLit] = useState(false);
-  const [count, setCount] = useState(4218); // PLACEHOLDER po\u010detni broj (vizuelno)
   const [form, setForm] = useState({ ime: "", prezime: "", poruka: "" });
   const [done, setDone] = useState(false);
 
-  const submit = () => {
-    if (!form.ime.trim() || !form.prezime.trim()) return;
+  const valid = form.ime.trim() && form.prezime.trim();
+
+  // PLACEHOLDER: forma trenutno ne šalje podatke nigde (backend u sledećoj fazi)
+  const submit = (e) => {
+    e.preventDefault();
+    if (!valid) return;
     setLit(true);
-    setCount((c) => c + 1);
+    onLight();
     setDone(true);
   };
 
   return (
-    <section id="podrzi" style={{
-      background: `linear-gradient(180deg, ${C.night} 0%, #1f2016 100%)`,
-      color: C.cream, padding: "90px 24px",
-    }}>
-      <div className="gl-grid" style={{
-        maxWidth: 1100, margin: "0 auto",
-        display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 56, alignItems: "center",
-      }}>
-        <div style={{ textAlign: "center" }}>
+    <section id="podrzi" className="section greenlight grain">
+      <div className="container gl-grid">
+        <Reveal>
           <Scene lit={lit} />
-        </div>
+        </Reveal>
 
-        <div>
-          <h2 style={{
-            fontFamily: FONT.serif, fontSize: 46, lineHeight: 1.02, fontWeight: 700,
-            color: lit ? C.lime : C.cream, transition: "color .6s ease", letterSpacing: "-.5px",
-          }}>
+        <Reveal delay={120}>
+          <Eyebrow dark>Podrži kampanju</Eyebrow>
+          <h2 className="h-section h-section--light" style={{ color: lit ? C.lime : undefined, transition: "color .6s ease" }}>
             Daj zeleno svetlo
           </h2>
-          <p style={{ fontFamily: FONT.serif, fontStyle: "italic", fontSize: 19, color: C.beige, marginTop: 10 }}>
-            Zajedno topimo led i otvaramo put.
-          </p>
-          <p style={{ fontSize: 16, lineHeight: 1.6, color: "rgba(243,235,221,.82)", marginTop: 18, maxWidth: 440 }}>
+          <p className="gl-sub">Zajedno topimo led i otvaramo put.</p>
+          <p className="gl-text">
             Jedan klik je mali gest — ali zajedno postaje glasan. Svako zeleno svetlo
             je poruka donosiocima odluka da pravovremeno i savremeno lečenje DBKL-a
             ne sme više da čeka.
           </p>
 
           {!done ? (
-            <div style={{ marginTop: 26, display: "grid", gap: 12, maxWidth: 440 }}>
-              <div style={{ display: "flex", gap: 12 }}>
-                <Input ph="Ime" val={form.ime} on={(v) => setForm({ ...form, ime: v })} />
-                <Input ph="Prezime" val={form.prezime} on={(v) => setForm({ ...form, prezime: v })} />
+            <form className="gl-form" onSubmit={submit} noValidate>
+              <div className="gl-row">
+                <label className="field-wrap">
+                  <span className="field-label">Ime</span>
+                  <input className="field" placeholder="Ime" autoComplete="given-name"
+                    value={form.ime} onChange={(e) => setForm({ ...form, ime: e.target.value })} />
+                </label>
+                <label className="field-wrap">
+                  <span className="field-label">Prezime</span>
+                  <input className="field" placeholder="Prezime" autoComplete="family-name"
+                    value={form.prezime} onChange={(e) => setForm({ ...form, prezime: e.target.value })} />
+                </label>
               </div>
-              <textarea
-                className="field"
-                placeholder="Poruka podrške (opciono)"
-                value={form.poruka}
-                onChange={(e) => setForm({ ...form, poruka: e.target.value })}
-                rows={2}
-                style={{
-                  background: "rgba(255,255,255,.06)", border: "1px solid rgba(217,199,174,.3)",
-                  borderRadius: 12, padding: "12px 14px", color: C.cream, fontSize: 15,
-                  fontFamily: FONT.sans, resize: "vertical",
-                }}
-              />
-              <button
-                onClick={submit}
-                className="btn-primary"
-                disabled={!form.ime.trim() || !form.prezime.trim()}
-                style={{
-                  background: form.ime.trim() && form.prezime.trim() ? C.lime : "rgba(168,211,0,.35)",
-                  color: C.ink, fontWeight: 700, fontSize: 16.5, border: "none",
-                  padding: "15px 24px", borderRadius: 999,
-                  cursor: form.ime.trim() && form.prezime.trim() ? "pointer" : "not-allowed",
-                  boxShadow: "0 6px 20px rgba(168,211,0,.3)",
-                }}
-              >
-                Upali zeleno svetlo →
+              <label className="field-wrap">
+                <span className="field-label">Poruka</span>
+                <textarea className="field" placeholder="Poruka podrške (opciono)" rows={2}
+                  value={form.poruka} onChange={(e) => setForm({ ...form, poruka: e.target.value })} />
+              </label>
+              <button type="submit" className="btn btn--primary btn--block" disabled={!valid}>
+                Upali zeleno svetlo <span className="btn__icon"><Arrow /></span>
               </button>
-            </div>
+            </form>
           ) : (
-            <div className="reveal" style={{
-              marginTop: 26, maxWidth: 440, background: "rgba(168,211,0,.12)",
-              border: `1px solid ${C.lime}`, borderRadius: 16, padding: "22px 24px",
-            }}>
-              <div style={{ fontFamily: FONT.serif, fontSize: 21, color: C.lime, fontWeight: 700 }}>
-                Hvala, {form.ime}. Tvoje svetlo gori.
-              </div>
-              <p style={{ fontSize: 15, color: "rgba(243,235,221,.85)", marginTop: 8 }}>
-                Podeli ga i pozovi druge da nam se pridruže.
-              </p>
-              <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-                <ShareBtn>Podeli</ShareBtn>
-                <button onClick={() => { setDone(false); setForm({ ime: "", prezime: "", poruka: "" }); }}
-                  style={{ background: "transparent", color: C.beige, border: `1px solid rgba(217,199,174,.4)`,
-                    padding: "10px 18px", borderRadius: 999, fontSize: 14, cursor: "pointer" }}>
+            <div className="gl-done reveal" role="status">
+              <div className="gl-done__title">Hvala, {form.ime}. Tvoje svetlo gori.</div>
+              <p>Podeli ga i pozovi druge da nam se pridruže.</p>
+              <div className="gl-done__actions">
+                <button className="pill-btn pill-btn--lime">Podeli <Arrow size={14} /></button>
+                <button
+                  className="pill-btn pill-btn--ghost"
+                  onClick={() => { setDone(false); setForm({ ime: "", prezime: "", poruka: "" }); }}
+                >
                   Još jednom
                 </button>
               </div>
             </div>
           )}
 
-          <div style={{ marginTop: 30, display: "flex", alignItems: "baseline", gap: 12 }}>
-            <span style={{ fontFamily: FONT.serif, fontSize: 40, fontWeight: 700, color: C.lime }}>
-              {count.toLocaleString("sr-RS")}
+          <div className="gl-counter">
+            <span className="gl-counter__badge" aria-hidden="true">
+              <Ribbon size={24} color={C.lime} />
             </span>
-            <span style={{ fontSize: 15, color: "rgba(243,235,221,.75)" }}>
-              ljudi je već dalo zeleno svetlo
-            </span>
+            <div>
+              <div className="gl-counter__num">{count.toLocaleString("sr-RS")}</div>
+              <div className="gl-counter__label">ljudi je već dalo zeleno svetlo</div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/* Scena: zatamnjeni grad + taster; na "lit" pali se zeleno neon svetlo */
+/* Scena: zatamnjena tabla sa mašnom; na „lit" se pali zeleno svetlo */
 function Scene({ lit }) {
   return (
-    <div style={{
-      position: "relative", margin: "0 auto", width: "100%", maxWidth: 360, aspectRatio: "1/1",
-      borderRadius: 24, overflow: "hidden",
-      background: lit
-        ? "radial-gradient(circle at 50% 42%, rgba(168,211,0,.25), #14150e 70%)"
-        : "radial-gradient(circle at 50% 42%, #23241a, #0e0f08 75%)",
-      transition: "background .8s ease",
-      border: "1px solid rgba(217,199,174,.18)",
-      filter: lit ? "none" : "grayscale(.5)",
-    }}>
-      <div style={{
-        position: "absolute", top: "20%", left: "50%", transform: "translateX(-50%)",
-        width: 120, height: 140, background: "#101109", borderRadius: 18,
-        display: "flex", alignItems: "center", justifyContent: "center",
-        border: "2px solid #26271c",
-        boxShadow: lit ? "0 0 50px rgba(168,211,0,.5)" : "none", transition: "box-shadow .8s ease",
-      }}>
-        <div className={lit ? "glow-on" : ""} style={{
-          animation: lit ? "pulseGlow 2.6s ease-in-out infinite" : "none",
-          opacity: lit ? 1 : .25, transition: "opacity .6s ease",
-        }}>
-          <Ribbon size={70} color={lit ? C.lime : "#5b5e48"} />
+    <div className={`scene ${lit ? "is-lit" : ""}`}>
+      <div className="scene__rings" aria-hidden="true">
+        {[40, 62, 84, 106].map((s) => <span key={s} style={{ width: `${s}%`, height: `${s}%` }} />)}
+      </div>
+      <div className="scene__panel">
+        <div className="scene__ribbon">
+          <Ribbon size={80} color={lit ? C.lime : "#5b5e48"} />
         </div>
       </div>
-      <div style={{ position: "absolute", bottom: "16%", left: "50%", transform: "translateX(-50%)", textAlign: "center" }}>
-        <div style={{
-          width: 70, height: 70, borderRadius: "50%",
-          background: lit ? C.lime : "rgba(180,200,210,.35)",
-          boxShadow: lit ? "0 0 30px rgba(168,211,0,.8)" : "inset 0 0 18px rgba(255,255,255,.2)",
-          transition: "all .6s ease", margin: "0 auto", border: "3px solid rgba(255,255,255,.25)",
-        }} />
-        <div style={{ fontSize: 12, color: lit ? C.lime : "rgba(217,199,174,.6)", marginTop: 10, letterSpacing: ".5px", transition: "color .6s ease" }}>
-          {lit ? "SVETLO GORI" : "led još nije otopljen"}
-        </div>
+      <div className="scene__switch">
+        <div className="scene__knob" />
+        <div className="scene__status">{lit ? "Svetlo gori" : "led još nije otopljen"}</div>
       </div>
     </div>
   );

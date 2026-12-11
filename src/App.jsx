@@ -1,5 +1,4 @@
-import React from "react";
-import { C, FONT } from "./theme/theme.js";
+import React, { useState } from "react";
 
 import Header from "./sections/Header.jsx";
 import Hero from "./sections/Hero.jsx";
@@ -12,16 +11,22 @@ import FAQ from "./sections/FAQ.jsx";
 import ContactFooter from "./sections/ContactFooter.jsx";
 
 export default function App() {
+  // Brojač zelenih svetala — deli se između Hero kartice i sekcije „Daj zeleno svetlo".
+  // PLACEHOLDER: lokalni broj; pravi deljeni brojač traži backend (sledeća faza).
+  const [count, setCount] = useState(4218);
+
   return (
-    <div style={{ fontFamily: FONT.sans, color: C.ink, background: C.cream, overflowX: "hidden" }}>
+    <div style={{ overflowX: "clip" }}>
       <Header />
-      <Hero />
-      <Urgency />
-      <AboutDBKL />
-      <Testimonials />
-      <GreenLight />
-      <Resources />
-      <FAQ />
+      <main>
+        <Hero count={count} />
+        <Urgency />
+        <AboutDBKL />
+        <Testimonials />
+        <GreenLight count={count} onLight={() => setCount((c) => c + 1)} />
+        <Resources />
+        <FAQ />
+      </main>
       <ContactFooter />
     </div>
   );

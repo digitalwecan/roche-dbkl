@@ -1,80 +1,84 @@
 import React, { useState, useEffect } from "react";
-import { C, FONT } from "../theme/theme.js";
-import { Ribbon } from "../components/shared.jsx";
+import { C } from "../theme/theme.js";
+import { Ribbon, Arrow } from "../components/shared.jsx";
+
+export const NAV = [
+  ["O bolesti", "#o-bolesti"],
+  ["Brojke", "#brojke"],
+  ["Put pacijenta", "#put-pacijenta"],
+  ["Priče", "#price"],
+  ["Resursi", "#resursi"],
+  ["Pitanja", "#pitanja"],
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Zatvori meni pri resize na desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 820) setOpen(false); };
+    // meni postaje svetao kad se izađe iz tamnog hero dela
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.82);
+    const onResize = () => { if (window.innerWidth > 1080) setOpen(false); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
-  const items = [
-    ["O bolesti", "#o-bolesti"],
-    ["Argument", "#argument"],
-    ["Priče", "#price"],
-    ["Podrži", "#podrzi"],
-    ["Resursi", "#resursi"],
-  ];
+  // zaključaj skrol stranice dok je mobilni meni otvoren; Esc ga zatvara
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
 
   return (
-    <header style={{
-      position: "sticky", top: 0, zIndex: 50,
-      background: "rgba(243,235,221,.92)", backdropFilter: "blur(10px)",
-      borderBottom: `1px solid ${C.beige}`,
-    }}>
-      <div style={{
-        maxWidth: 1200, margin: "0 auto", padding: "14px 24px",
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-      }}>
-        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Ribbon size={22} color={C.limeDeep} />
-          <span style={{ fontFamily: FONT.serif, fontWeight: 700, fontSize: 19, color: C.brown, letterSpacing: ".2px" }}>
-            Dajmo zeleno svetlo
-          </span>
+    <header className={`site-header ${scrolled || open ? "is-light" : ""} ${open ? "menu-open" : ""}`}>
+      <div className="nav-shell">
+        <a href="#top" className="brand" onClick={close}>
+          <span className="brand__mark"><Ribbon size={20} color={C.lime} /></span>
+          <span className="brand__name">Dajmo zeleno svetlo</span>
         </a>
 
-        {/* Desktop nav */}
-        <nav className="nav-menu" style={{ display: "flex", gap: 26 }}>
-          {items.map(([t, h]) => (
-            <a key={t} className="navlink" href={h} style={{ fontSize: 14.5, color: C.ink, fontWeight: 500 }}>{t}</a>
+        <nav className="nav-links" aria-label="Glavna navigacija">
+          {NAV.map(([t, h]) => (
+            <a key={h} href={h} className="nav-link">{t}</a>
           ))}
         </nav>
 
-        {/* Hamburger dugme (samo mobilno) */}
-        <button
-          className="hamburger"
-          onClick={() => setOpen(o => !o)}
-          aria-label={open ? "Zatvori meni" : "Otvori meni"}
-          aria-expanded={open}
-          style={{
-            display: "none", flexDirection: "column", justifyContent: "center",
-            gap: 5, width: 36, height: 36, background: "none",
-            border: "none", cursor: "pointer", padding: 4,
-          }}
-        >
-          <span className={`ham-line ${open ? "ham-top-open" : ""}`} />
-          <span className={`ham-line ${open ? "ham-mid-open" : ""}`} />
-          <span className={`ham-line ${open ? "ham-bot-open" : ""}`} />
-        </button>
+        <div className="nav-actions">
+          <a href="#podrzi" className="nav-cta" onClick={close}>
+            Podrži <Arrow size={14} />
+          </a>
+          <button
+            className="menu-btn"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Zatvori meni" : "Otvori meni"}
+            aria-expanded={open}
+            aria-controls="mobilni-meni"
+          >
+            <span /><span />
+          </button>
+        </div>
       </div>
 
-      {/* Mobilni dropdown meni */}
-      <div className={`mobile-nav ${open ? "mobile-nav-open" : ""}`}>
-        {items.map(([t, h]) => (
-          <a
-            key={t}
-            href={h}
-            className="mobile-navlink"
-            onClick={() => setOpen(false)}
-            style={{ fontFamily: FONT.sans, fontSize: 17, color: C.ink, fontWeight: 500 }}
-          >
-            {t}
-          </a>
-        ))}
+      <div id="mobilni-meni" className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
+        <nav aria-label="Mobilna navigacija">
+          {NAV.map(([t, h], i) => (
+            <a key={h} href={h} onClick={close} tabIndex={open ? 0 : -1} style={{ "--i": i }}>
+              {t} <Arrow size={22} />
+            </a>
+          ))}
+        </nav>
+        <a href="#podrzi" className="btn btn--primary btn--block" onClick={close} tabIndex={open ? 0 : -1}>
+          Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
+        </a>
       </div>
     </header>
   );

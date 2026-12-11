@@ -1,81 +1,52 @@
 import React, { useState, useEffect, useRef } from "react";
-import { C, FONT } from "../theme/theme.js";
+import { C } from "../theme/theme.js";
 
-/* ---- scroll reveal hook ---- */
-export function useReveal() {
+/* ---- scroll reveal hook: vraća [ref, shown] ---- */
+export function useReveal(threshold = 0.18) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setShown(true)),
-      { threshold: 0.18 }
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { setShown(true); io.disconnect(); }
+      }),
+      { threshold, rootMargin: "0px 0px -6% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [threshold]);
   return [ref, shown];
 }
 
-/* ---- naslov sekcije ---- */
-export function SectionHead({ eyebrow, title, sub, light }) {
+/* ---- omotač koji se pojavljuje pri skrolu (delay u ms) ---- */
+export function Reveal({ as: Tag = "div", delay = 0, className = "", style, children, ...rest }) {
+  const [ref, shown] = useReveal(0.12);
   return (
-    <div style={{ maxWidth: 720, marginBottom: 40 }}>
-      {eyebrow && (
-        <span style={{
-          fontSize: 12.5, fontWeight: 700, letterSpacing: "1.2px",
-          textTransform: "uppercase", color: C.limeDeep,
-        }}>{eyebrow}</span>
-      )}
-      <h2 style={{
-        fontFamily: FONT.serif, fontSize: 42, lineHeight: 1.05, fontWeight: 700,
-        color: light ? C.cream : C.brown, margin: "10px 0 0", letterSpacing: "-.5px",
-      }}>{title}</h2>
-      {sub && (
-        <p style={{ fontSize: 17, lineHeight: 1.6, color: light ? "rgba(243,235,221,.85)" : C.ink, marginTop: 14 }}>
-          {sub}
-        </p>
-      )}
-    </div>
+    <Tag
+      ref={ref}
+      className={`rv ${shown ? "is-in" : ""} ${className}`}
+      style={{ "--d": `${delay}ms`, ...style }}
+      {...rest}
+    >
+      {children}
+    </Tag>
   );
 }
 
 /* ---- mala oznaka iznad naslova ---- */
-export function Eyebrow({ children }) {
-  return (
-    <span style={{
-      display: "inline-block", fontSize: 12.5, fontWeight: 700, letterSpacing: "1.2px",
-      textTransform: "uppercase", color: C.limeDeep,
-      background: "rgba(168,211,0,.12)", padding: "6px 12px", borderRadius: 999,
-    }}>{children}</span>
-  );
+export function Eyebrow({ children, dark }) {
+  return <span className={`eyebrow ${dark ? "eyebrow--dark" : ""}`}>{children}</span>;
 }
 
-/* ---- polje forme ---- */
-export function Input({ ph, val, on }) {
+/* ---- strelica (ikonica za dugmad i linkove) ---- */
+export function Arrow({ size = 16 }) {
   return (
-    <input
-      className="field"
-      placeholder={ph}
-      value={val}
-      onChange={(e) => on(e.target.value)}
-      style={{
-        flex: 1, background: "rgba(255,255,255,.06)",
-        border: "1px solid rgba(217,199,174,.3)", borderRadius: 12,
-        padding: "13px 14px", color: C.cream, fontSize: 15, fontFamily: FONT.sans,
-      }}
-    />
-  );
-}
-
-/* ---- dugme za deljenje ---- */
-export function ShareBtn({ children }) {
-  return (
-    <button className="btn-primary" style={{
-      background: C.lime, color: C.ink, border: "none", padding: "10px 22px",
-      borderRadius: 999, fontSize: 14, fontWeight: 700, cursor: "pointer",
-    }}>{children}</button>
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8"
+        strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

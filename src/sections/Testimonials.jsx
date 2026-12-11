@@ -1,82 +1,34 @@
 import React from "react";
-import { C, FONT } from "../theme/theme.js";
+import { C } from "../theme/theme.js";
+import { Reveal, Eyebrow, Ribbon } from "../components/shared.jsx";
 
 export default function Testimonials() {
   return (
-    <section id="price" style={{ background: C.cream }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "90px 24px 32px" }}>
-
-        <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto" }}>
-          <h2 className="sec-title" style={{
-            fontFamily: FONT.serif, fontWeight: 700,
-            fontSize: 64, lineHeight: 1.02, letterSpacing: "-1.5px",
-            color: C.brown,
-          }}>
-            Iza svakog broja stoji život
-          </h2>
-          <p style={{
-            fontSize: 18, lineHeight: 1.65,
-            color: C.ink, opacity: 0.75,
-            marginTop: 20,
-          }}>
+    <section id="price" className="section stories">
+      <div className="container">
+        <Reveal className="sec-head">
+          <Eyebrow>Priče</Eyebrow>
+          <h2 className="h-section">Iza svakog broja stoji život</h2>
+          <p className="lead">
             Priče ljudi koji su prošli kroz dijagnozu DBKL-a i njihovih lekara — o tome šta znači dobiti šansu na vreme.
           </p>
-        </div>
+        </Reveal>
 
-      </div>
+        <Reveal delay={120}>
+          <div className="video-card">
+            <div className="video-card__ribbon" aria-hidden="true">
+              <Ribbon size={520} color={C.cream} />
+            </div>
 
-      {/* Video — razvučen po celoj širini sekcije */}
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 90px" }}>
-        <div style={{
-          position: "relative",
-          aspectRatio: "16/9",
-          borderRadius: 24,
-          overflow: "hidden",
-          background: `linear-gradient(135deg, ${C.brown}, #5a4231)`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 24px 64px rgba(122,90,67,.22)",
-        }}>
-          {/* Dugme za play */}
-          <div style={{
-            width: 88, height: 88,
-            borderRadius: "50%",
-            background: C.lime,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 0 40px rgba(168,211,0,.55)",
-            cursor: "pointer",
-            transition: "transform .2s ease, box-shadow .2s ease",
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = "scale(1.08)";
-              e.currentTarget.style.boxShadow = "0 0 60px rgba(168,211,0,.7)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = "scale(1)";
-              e.currentTarget.style.boxShadow = "0 0 40px rgba(168,211,0,.55)";
-            }}
-          >
-            <div style={{
-              width: 0, height: 0,
-              borderLeft: `26px solid ${C.ink}`,
-              borderTop: "15px solid transparent",
-              borderBottom: "15px solid transparent",
-              marginLeft: 6,
-            }} />
+            <button className="play-btn" aria-label="Pusti video kampanje">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z" />
+              </svg>
+            </button>
+
+            <span className="video-card__chip">Integrisani video kampanje (placeholder)</span>
           </div>
-
-          <span style={{
-            position: "absolute", bottom: 20, left: 24,
-            color: "rgba(243,235,221,.7)",
-            fontSize: 14, fontStyle: "italic",
-            fontFamily: FONT.serif,
-          }}>
-            Integrisani video kampanje (placeholder)
-          </span>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

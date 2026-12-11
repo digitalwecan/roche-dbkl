@@ -1,120 +1,77 @@
 import React, { useRef, useEffect } from "react";
-import { C, FONT } from "../theme/theme.js";
+import { Arrow, Eyebrow } from "../components/shared.jsx";
 
-export default function Hero() {
-  const sectionRef = useRef(null);
+export default function Hero({ count }) {
+  const bgRef = useRef(null);
 
+  // blagi parallax pozadine (isključen kod „smanjenog kretanja")
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
     const onScroll = () => {
-      const scrolled = window.scrollY;
-      el.style.backgroundPositionY = `calc(50% + ${scrolled * 0.32}px)`;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (bgRef.current && y < window.innerHeight * 1.2) {
+          bgRef.current.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
+        }
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="top"
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "flex-end",
-        backgroundImage: `url(${import.meta.env.BASE_URL}hero-bg.jpg)`,
-        backgroundSize: "cover",
-        backgroundPosition: "center 50%",
-        backgroundColor: C.night,
-      }}
-    >
-      {/* overlay — jači dole gde je tekst, prozirniji gore */}
-      <div style={{
-        position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(to top, rgba(22,23,15,.88) 0%, rgba(22,23,15,.52) 45%, rgba(22,23,15,.15) 100%)",
-      }} />
+    <section id="top" className="hero grain">
+      <div className="hero__bg-wrap">
+        <div
+          ref={bgRef}
+          className="hero__bg"
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}hero-bg.jpg)` }}
+        />
+      </div>
+      <div className="hero__shade" />
 
-      {/* sadržaj — poravnat ka dnu */}
-      <div
-        className="reveal"
-        style={{
-          position: "relative", zIndex: 1,
-          maxWidth: 1100, margin: "0 auto",
-          padding: "0 24px 88px",
-          width: "100%",
-        }}
-      >
-        <h1
-          className="hero-h1"
-          style={{
-            fontFamily: FONT.serif, fontWeight: 700,
-            lineHeight: 0.93, letterSpacing: "-3px",
-            margin: 0,
-          }}
-        >
-          <span style={{ display: "block", color: "#fff" }}>Dajmo</span>
-          <span className="hero-stroke" style={{ fontStyle: "italic" }}>zeleno svetlo</span>
+      <div className="container hero__inner">
+        <div className="rv-load" style={{ "--d": "100ms" }}>
+          <Eyebrow dark>Kampanja podizanja svesti o DBKL-u</Eyebrow>
+        </div>
+
+        <h1 className="hero-h1 rv-load" style={{ "--d": "200ms" }}>
+          <span className="hero-h1__line">Dajmo</span>
+          <span className="hero-stroke">zeleno svetlo</span>
         </h1>
 
-        {/* tagline — veći od paragrafa, manji od naslova */}
-        <p style={{
-          fontFamily: FONT.serif, fontStyle: "italic",
-          fontSize: 32, lineHeight: 1.2,
-          color: "rgba(255,255,255,.76)",
-          margin: "22px 0 0",
-        }}>
-          Šansa da život ide dalje.
-        </p>
+        <div className="hero__bottom">
+          <div className="rv-load" style={{ "--d": "380ms" }}>
+            <p className="hero__tagline">Šansa da život ide dalje.</p>
+            <p className="hero__desc">
+              Posle dve decenije zastoja, pravovremeno i savremeno lečenje agresivnog
+              limfoma (DBKL) može da otvori put ka dugotrajnom odsustvu bolesti.
+            </p>
+            <div className="hero__ctas">
+              <a href="#podrzi" className="btn btn--primary">
+                Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
+              </a>
+              <a href="#o-bolesti" className="btn btn--glass">Saznaj zašto je ovo važno</a>
+            </div>
+          </div>
 
-        {/* opis */}
-        <p style={{
-          fontSize: 17, lineHeight: 1.72,
-          color: "rgba(255,255,255,.55)",
-          margin: "14px 0 0", maxWidth: 510,
-        }}>
-          Posle dve decenije zastoja, pravovremeno i savremeno lečenje agresivnog
-          limfoma (DBKL) može da otvori put ka dugotrajnom odsustvu bolesti.
-        </p>
-
-        {/* CTA dugmad */}
-        <div style={{
-          display: "flex", gap: 14, marginTop: 38,
-          flexWrap: "wrap", alignItems: "center",
-        }}>
-          <a
-            href="#podrzi"
-            className="btn-primary"
-            style={{
-              background: C.lime, color: C.ink, fontWeight: 700,
-              fontSize: 16, padding: "15px 32px", borderRadius: 999,
-              display: "inline-block",
-              boxShadow: "0 6px 24px rgba(168,211,0,.45)",
-            }}
-          >
-            Daj zeleno svetlo →
-          </a>
-          <a href="#o-bolesti" className="btn-outline-white">
-            Saznaj zašto je ovo važno
+          <a href="#podrzi" className="hero-card rv-load" style={{ "--d": "560ms" }}>
+            <div className="hero-card__dots" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ "--i": i }} />)}
+            </div>
+            <div className="hero-card__num">{count.toLocaleString("sr-RS")}</div>
+            <div className="hero-card__label">ljudi je već dalo zeleno svetlo</div>
+            <div className="hero-card__link">Pridruži se <Arrow size={15} /></div>
           </a>
         </div>
       </div>
 
-      {/* scroll hint */}
-      <div
-        className="bob"
-        style={{
-          position: "absolute", bottom: 26, left: "50%",
-          transform: "translateX(-50%)",
-          color: "rgba(255,255,255,.35)", fontSize: 13,
-          textAlign: "center", letterSpacing: ".6px",
-          pointerEvents: "none", userSelect: "none", zIndex: 2,
-        }}
-      >
-        listaj ↓
-      </div>
+      <a href="#brojke" className="scroll-cue" aria-label="Listaj na sledeću sekciju">
+        <span className="scroll-cue__line" />
+        listaj
+      </a>
     </section>
   );
 }

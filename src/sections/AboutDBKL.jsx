@@ -1,62 +1,35 @@
 import React, { useRef, useState, useEffect } from "react";
 import { C, FONT } from "../theme/theme.js";
-import { useReveal } from "../components/shared.jsx";
+import { useReveal, Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
 
 const CARDS = [
   {
     title: "Šta je DBKL?",
     text: "Difuzni B-krupnoćelijski limfom je najčešći agresivni oblik limfoma — raka limfnog sistema. Razvija se brzo, ali je potencijalno izlečiv kada se reaguje na vreme.",
-    rotate: -1.5,
     bg: "#E2F2A8",
   },
   {
     title: "Zašto je agresivan?",
     text: "„Agresivan\" znači da bolest brzo napreduje. Upravo zato ne ostavlja prostor za čekanje — odlaganje smanjuje šansu za trajan oporavak.",
-    rotate: 1.8,
     bg: "#F4DEC4",
   },
   {
     title: "Zašto je prvi trenutak presudan?",
     text: "Prva linija terapije je momenat sa najvećom šansom. Adekvatan početak čuva kvalitet života i smanjuje potrebu za kompleksnijim, kasnijim lečenjem.",
-    rotate: -1.2,
     bg: "#E6E0D6",
   },
 ];
 
-function InfoCard({ title, text, bg, rotate }) {
-  const ref = useRef(null);
-  const [dx, setDx] = useState(0);
-  const [dy, setDy] = useState(0);
-
+function InfoCard({ index, title, text, bg }) {
   return (
-    <div
-      ref={ref}
-      className="dbkl-card"
-      onMouseMove={(e) => {
-        const r = ref.current.getBoundingClientRect();
-        setDx(-(e.clientX - r.left - r.width / 2) * 0.05);
-        setDy(-(e.clientY - r.top  - r.height / 2) * 0.05);
-      }}
-      onMouseLeave={() => { setDx(0); setDy(0); }}
-      style={{
-        transform: `translate(${dx}px, ${dy}px) rotate(${rotate}deg)`,
-        transition: "transform 0.42s cubic-bezier(.2,.7,.2,1)",
-        background: bg,
-        borderRadius: 24,
-        padding: "36px 32px",
-        boxShadow: "0 12px 48px rgba(122,90,67,.13)",
-        cursor: "default",
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <h3 style={{ fontFamily: FONT.serif, fontSize: 24, fontWeight: 700, color: C.brown, lineHeight: 1.25 }}>
-        {title}
-      </h3>
-      <p style={{ fontSize: 16, lineHeight: 1.7, color: C.ink, marginTop: 16, opacity: 0.82, flex: 1 }}>
-        {text}
-      </p>
-    </div>
+    <article className="dbkl-card" style={{ background: bg }}>
+      <div className="dbkl-card__top">
+        <span className="dbkl-card__num">0{index + 1}</span>
+        <span className="dbkl-card__ribbon"><Ribbon size={26} color={C.brown} /></span>
+      </div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </article>
   );
 }
 
@@ -315,65 +288,59 @@ function MobilePatientPath({ shown }) {
 }
 
 export default function AboutDBKL() {
-  const [pathRef, pathShown] = useReveal();
+  const [pathRef, pathShown] = useReveal(0.3);
 
   return (
     <>
-      {/* ════ Deo 1: Kartice ════ */}
-      <section id="o-bolesti" style={{ background: C.cream }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "90px 40px 100px" }}>
-          <h2 className="sec-title" style={{
-            fontFamily: FONT.serif, fontWeight: 700,
-            fontSize: 56, lineHeight: 1.05,
-            color: C.brown, letterSpacing: "-1px",
-            textAlign: "center",
-          }}>
-            Šta je DBKL i zašto vreme odlučuje
-          </h2>
+      {/* ════ Deo 1: Šta je DBKL ════ */}
+      <section id="o-bolesti" className="section about">
+        <div className="container">
+          <Reveal className="sec-head">
+            <Eyebrow>O bolesti</Eyebrow>
+            <h2 className="h-section">Šta je DBKL i zašto vreme odlučuje</h2>
+          </Reveal>
 
           <div className="dbkl-cards">
-            {CARDS.map((card, i) => <InfoCard key={i} {...card} />)}
+            {CARDS.map((card, i) => (
+              <Reveal key={i} delay={i * 110}>
+                <InfoCard index={i} {...card} />
+              </Reveal>
+            ))}
           </div>
 
-          <div style={{ textAlign: "center", marginTop: 48 }}>
-            <a href="#argument" className="btn-primary" style={{
-              background: C.lime, color: C.ink, fontWeight: 700,
-              fontSize: 16, padding: "15px 32px", borderRadius: 999,
-              display: "inline-block",
-              boxShadow: "0 6px 24px rgba(168,211,0,.35)",
-            }}>
-              Pogledaj šta to znači u brojkama →
+          <Reveal className="about__cta">
+            <a href="#brojke" className="btn btn--dark">
+              Pogledaj šta to znači u brojkama <span className="btn__icon"><Arrow /></span>
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ════ Deo 2: Put pacijenta ════ */}
-      <section style={{ background: "#fff", borderTop: `1px solid ${C.beige}`, overflow: "hidden" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px 0" }}>
-          <h2 className="sec-title" style={{
-            fontFamily: FONT.serif, fontWeight: 700,
-            fontSize: 56, lineHeight: 1.05,
-            color: C.brown, letterSpacing: "-1px",
-            textAlign: "center",
-          }}>
-            Put pacijenta
-          </h2>
-          <p style={{
-            fontFamily: FONT.serif, fontStyle: "italic",
-            fontSize: 20, lineHeight: 1.6,
-            color: C.brown, opacity: 0.6,
-            textAlign: "center", marginTop: 16,
-          }}>
-            Prvi izbor terapije najviše određuje na koju stranu vodi put.
-          </p>
-        </div>
+      <section id="put-pacijenta" className="section path-section">
+        <div className="container">
+          <Reveal className="sec-head">
+            <Eyebrow>Tok lečenja</Eyebrow>
+            <h2 className="h-section">Put pacijenta</h2>
+            <p className="lead lead--serif">Prvi izbor terapije najviše određuje na koju stranu vodi put.</p>
+          </Reveal>
 
-        <div ref={pathRef} className="pp-wrap" style={{ padding: "64px 0 88px" }}>
-          <div className="pp-desktop">
-            <PatientPath shown={pathShown} />
-          </div>
-          <MobilePatientPath shown={pathShown} />
+          <Reveal>
+            <div ref={pathRef} className="pp-panel">
+              <div className="pp-desktop">
+                <PatientPath shown={pathShown} />
+              </div>
+              <MobilePatientPath shown={pathShown} />
+
+              <div className="pp-legend">
+                <div className="pp-legend__items">
+                  <span className="pp-chip"><i style={{ background: C.lime }} />Pravovremeno i savremeno lečenje</span>
+                  <span className="pp-chip"><i style={{ background: C.beige }} />Neadekvatna terapija</span>
+                </div>
+                <span className="pp-hint">Pređite mišem preko tačaka za opis svakog koraka.</span>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -27,30 +27,28 @@ npm run preview  # pregled te finalne verzije
 
 ```
 src/
-├── theme/theme.js        ← SVE BOJE I FONTOVI (menjaj ovde)
-├── index.css             ← globalni stilovi, animacije, responsive
-├── App.jsx               ← redosled sekcija
+├── theme/theme.js        ← boje i fontovi za JS deo (iste vrednosti kao u index.css)
+├── index.css             ← DIZAJN SISTEM: boje, razmaci, dugmad, sve sekcije, responsive
+├── App.jsx               ← redosled sekcija + brojač zelenih svetala
 ├── components/
-│   └── shared.jsx        ← komponente koje se koriste više puta
-│                           (mašna, naslov sekcije, polja forme...)
+│   └── shared.jsx        ← Reveal (animacija pri skrolu), Eyebrow, Arrow, Ribbon (mašna)
 └── sections/             ← svaka sekcija u svom fajlu
-    ├── Header.jsx
-    ├── Hero.jsx          ← naslovni deo + key visual
-    ├── Urgency.jsx       ← sekcija hitnosti (statistike)
-    ├── AboutDBKL.jsx     ← šta je DBKL + put pacijenta
-    ├── Argument.jsx      ← tabela poređenja za donosioce
+    ├── Header.jsx        ← plutajući meni + mobilni meni (lista linkova NAV)
+    ├── Hero.jsx          ← naslovni deo + kartica sa brojačem
+    ├── Urgency.jsx       ← „U brojkama" (statistike)
+    ├── AboutDBKL.jsx     ← šta je DBKL + put pacijenta (desktop i mobilna verzija)
     ├── Testimonials.jsx  ← priče / video
-    ├── GreenLight.jsx    ← interaktivno "Daj zeleno svetlo"
-    ├── Resources.jsx     ← resursi / saznaj više
+    ├── GreenLight.jsx    ← interaktivno „Daj zeleno svetlo"
+    ├── Resources.jsx     ← resursi
     ├── FAQ.jsx           ← česta pitanja
-    └── ContactFooter.jsx ← kontakt + footer
+    └── ContactFooter.jsx ← footer sa kontaktom i disclaimerom
 ```
 
 ## Kako da menjam dizajn
 
-- **Boje i fontovi:** sve je u `src/theme/theme.js`. Promeniš jednu vrednost — menja se na celom sajtu.
+- **Boje, razmaci, zaobljenja, senke:** promenljive na vrhu `src/index.css` (`:root`).
 - **Tekst neke sekcije:** otvori odgovarajući fajl u `src/sections/`.
-- **Razmaci, animacije, responsive ponašanje:** `src/index.css`.
+- **Responsive:** na dnu `src/index.css` — tablet (≤ 1080px), put pacijenta (≤ 820px), telefon (≤ 640px).
 
 ## Šta je još placeholder (za zamenu pre objave)
 

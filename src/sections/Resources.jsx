@@ -1,33 +1,44 @@
 import React from "react";
-import { C, FONT } from "../theme/theme.js";
+import { C } from "../theme/theme.js";
+import { Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
 
 const CARDS = [
   {
+    tag: "Mediji",
     img: `linear-gradient(135deg, ${C.brown} 0%, #5a4231 100%)`,
+    ribbon: C.cream,
     title: "Naslov TV gostovanja iz PR kampanje",
     desc: "Isečak gostovanja i priloga realizovanih u okviru kampanje.",
     href: "#",
   },
   {
-    img: `linear-gradient(135deg, #A8D300 0%, #7FA300 100%)`,
+    tag: "Udruženje",
+    img: "linear-gradient(135deg, #B9DE2A 0%, #7FA300 100%)",
+    ribbon: "#fff",
     title: "Udruženje LIPA",
     desc: "Podrška, informacije i zajednica za pacijente i porodice.",
     href: "#",
   },
   {
-    img: `linear-gradient(135deg, #c9b89e 0%, #b09878 100%)`,
+    tag: "Smernice",
+    img: "linear-gradient(135deg, #d6c6ad 0%, #b09878 100%)",
+    ribbon: C.brown,
     title: "Srpska limfomska grupa",
     desc: "Zvanični protokoli i smernice za lečenje (slg.rs).",
     href: "#",
   },
   {
-    img: `linear-gradient(135deg, #16170F 0%, #2a2d1a 100%)`,
+    tag: "Mediji",
+    img: "linear-gradient(135deg, #16170F 0%, #2d301c 100%)",
+    ribbon: C.lime,
     title: "Novinski članak o kampanji",
     desc: "Medijska pokrivenost kampanje i odaziv javnosti na inicijativu za pravovremeno lečenje.",
     href: "#",
   },
   {
-    img: `linear-gradient(135deg, #7FA300 0%, #A8D300 100%)`,
+    tag: "Vodič",
+    img: "linear-gradient(135deg, #e7ddcd 0%, #cdbb9f 100%)",
+    ribbon: C.brown,
     title: "Vodič za pacijente i porodice",
     desc: "Praktične informacije o procesu dijagnoze, lečenja i podrške za pacijente sa DBKL-om.",
     href: "#",
@@ -36,97 +47,34 @@ const CARDS = [
 
 export default function Resources() {
   return (
-    <section id="resursi" style={{ background: "#fff" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "90px 24px" }}>
+    <section id="resursi" className="section resources">
+      <div className="container">
+        <Reveal className="sec-head">
+          <Eyebrow>Resursi</Eyebrow>
+          <h2 className="h-section">Proverene informacije i izvori</h2>
+          <p className="lead">Medijski prilozi i provereni izvori o DBKL-u i savremenom lečenju.</p>
+        </Reveal>
 
-        {/* Naslov — centriran */}
-        <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 56px" }}>
-          <h2 className="sec-title" style={{
-            fontFamily: FONT.serif, fontWeight: 700,
-            fontSize: 48, lineHeight: 1.05, letterSpacing: "-.5px",
-            color: C.brown, margin: "0 0 0",
-          }}>
-            Proverene informacije i izvori
-          </h2>
-          <p style={{
-            fontSize: 17, lineHeight: 1.65,
-            color: C.ink, opacity: 0.72,
-            marginTop: 16,
-          }}>
-            Medijski prilozi i provereni izvori o DBKL-u i savremenom lečenju.
-          </p>
-        </div>
-
-        {/* Grid kartica */}
-        <div className="res-grid" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 24 }}>
+        <div className="res-grid">
           {CARDS.map((card, i) => (
-            <div key={i} className="res-card" style={{
-              flex: "0 1 calc((100% - 48px) / 3)",
-              background: C.cream,
-              borderRadius: 20,
-              border: `1px solid ${C.beige}`,
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-              transition: "transform .18s ease, box-shadow .18s ease",
-            }}>
-              {/* Slika */}
-              <div style={{
-                aspectRatio: "16/9",
-                background: card.img,
-                flexShrink: 0,
-              }} />
-
-              {/* Sadržaj */}
-              <div style={{
-                padding: "24px 26px 28px",
-                display: "flex",
-                flexDirection: "column",
-                flex: 1,
-              }}>
-                <h3 style={{
-                  fontFamily: FONT.serif,
-                  fontSize: 20, fontWeight: 700,
-                  color: C.brown, lineHeight: 1.3,
-                  margin: 0,
-                }}>
-                  {card.title}
-                </h3>
-                <p style={{
-                  fontSize: 15, lineHeight: 1.6,
-                  color: C.ink, opacity: 0.78,
-                  marginTop: 10, flex: 1,
-                }}>
-                  {card.desc}
-                </p>
-                <a href={card.href} style={{
-                  display: "inline-block",
-                  alignSelf: "flex-start",
-                  marginTop: 20,
-                  padding: "11px 22px",
-                  borderRadius: 999,
-                  background: "transparent",
-                  border: `1.5px solid ${C.brown}`,
-                  color: C.brown,
-                  fontSize: 14, fontWeight: 700,
-                  transition: "background .18s ease, color .18s ease",
-                }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = C.brown;
-                    e.currentTarget.style.color = C.cream;
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.color = C.brown;
-                  }}
-                >
-                  Otvori →
-                </a>
-              </div>
-            </div>
+            <Reveal key={i} className="res-item" delay={(i % 3) * 100}>
+              <a href={card.href} className="res-card">
+                <div className="res-card__media" style={{ background: card.img }}>
+                  <span className="res-card__media-ribbon" aria-hidden="true">
+                    <Ribbon size={220} color={card.ribbon} />
+                  </span>
+                  <span className="res-card__tag">{card.tag}</span>
+                  <span className="res-card__go" aria-hidden="true"><Arrow /></span>
+                </div>
+                <div className="res-card__body">
+                  <h3 className="res-card__title">{card.title}</h3>
+                  <p className="res-card__desc">{card.desc}</p>
+                  <span className="res-card__link">Otvori <Arrow size={14} /></span>
+                </div>
+              </a>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );
