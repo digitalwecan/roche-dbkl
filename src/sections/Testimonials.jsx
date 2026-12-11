@@ -7,7 +7,7 @@ export default function Testimonials() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "90px 24px 32px" }}>
 
         <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto" }}>
-          <h2 style={{
+          <h2 className="sec-title" style={{
             fontFamily: FONT.serif, fontWeight: 700,
             fontSize: 64, lineHeight: 1.02, letterSpacing: "-1.5px",
             color: C.brown,

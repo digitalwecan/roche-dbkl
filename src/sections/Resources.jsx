@@ -41,7 +41,7 @@ export default function Resources() {
 
         {/* Naslov — centriran */}
         <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 56px" }}>
-          <h2 style={{
+          <h2 className="sec-title" style={{
             fontFamily: FONT.serif, fontWeight: 700,
             fontSize: 48, lineHeight: 1.05, letterSpacing: "-.5px",
             color: C.brown, margin: "0 0 0",

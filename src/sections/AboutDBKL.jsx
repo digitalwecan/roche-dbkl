@@ -322,7 +322,7 @@ export default function AboutDBKL() {
       {/* ════ Deo 1: Kartice ════ */}
       <section id="o-bolesti" style={{ background: C.cream }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "90px 40px 100px" }}>
-          <h2 style={{
+          <h2 className="sec-title" style={{
             fontFamily: FONT.serif, fontWeight: 700,
             fontSize: 56, lineHeight: 1.05,
             color: C.brown, letterSpacing: "-1px",
@@ -351,7 +351,7 @@ export default function AboutDBKL() {
       {/* ════ Deo 2: Put pacijenta ════ */}
       <section style={{ background: "#fff", borderTop: `1px solid ${C.beige}`, overflow: "hidden" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 24px 0" }}>
-          <h2 style={{
+          <h2 className="sec-title" style={{
             fontFamily: FONT.serif, fontWeight: 700,
             fontSize: 56, lineHeight: 1.05,
             color: C.brown, letterSpacing: "-1px",
