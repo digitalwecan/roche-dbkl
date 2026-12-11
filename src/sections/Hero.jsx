@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { Arrow } from "../components/shared.jsx";
+import { putaLabel } from "./GreenLight.jsx";
 
 export default function Hero({ count }) {
   const bgRef = useRef(null);
@@ -58,7 +59,7 @@ export default function Hero({ count }) {
               {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ "--i": i }} />)}
             </div>
             <div className="hero-card__num">{count.toLocaleString("sr-RS")}</div>
-            <div className="hero-card__label">ljudi je već dalo zeleno svetlo</div>
+            <div className="hero-card__label">{putaLabel(count)}</div>
             <div className="hero-card__link">Pridružite se i vi <Arrow size={15} /></div>
           </a>
         </div>

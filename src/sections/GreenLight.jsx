@@ -1,20 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { C } from "../theme/theme.js";
 import { Reveal, Arrow, Ribbon } from "../components/shared.jsx";
 
-export default function GreenLight({ count, onLight }) {
-  const [lit, setLit] = useState(false);
+// „1 put“, „2 puta“, „21 put“, „11 puta“…
+export const putaLabel = (n) => (n % 10 === 1 && n % 100 !== 11 ? "put je" : "puta je") + " upaljeno zeleno svetlo";
+
+export default function GreenLight({ count, onCount }) {
+  const iceRef = useRef(null);
   const [form, setForm] = useState({ ime: "", prezime: "", poruka: "" });
   const [done, setDone] = useState(false);
 
   const valid = form.ime.trim() && form.prezime.trim();
 
-  // PLACEHOLDER: forma trenutno ne šalje podatke nigde (backend u sledećoj fazi)
+  // Ime, prezime i poruka se nigde ne čuvaju; broji se samo klik (zajednički brojač, api/ice.js).
   const submit = (e) => {
     e.preventDefault();
     if (!valid) return;
-    setLit(true);
-    onLight();
+    iceRef.current?.click();
     setDone(true);
   };
 
@@ -22,11 +24,11 @@ export default function GreenLight({ count, onLight }) {
     <section id="podrzi" className="section greenlight grain">
       <div className="container gl-grid">
         <Reveal>
-          <Scene lit={lit} />
+          <IceCube iceRef={iceRef} onCount={onCount} />
         </Reveal>
 
         <Reveal delay={120}>
-          <h2 className={`h-section h-section--light ${lit ? "is-lit" : ""}`}>
+          <h2 className={`h-section h-section--light ${done ? "is-lit" : ""}`}>
             Dajte i vi <em>zeleno svetlo</em>
           </h2>
           <p className="gl-sub">Zajedno topimo led i otvaramo put.</p>
@@ -81,7 +83,7 @@ export default function GreenLight({ count, onLight }) {
             </span>
             <div>
               <div className="gl-counter__num">{count.toLocaleString("sr-RS")}</div>
-              <div className="gl-counter__label">ljudi je već dalo zeleno svetlo</div>
+              <div className="gl-counter__label">{putaLabel(count)}</div>
             </div>
           </div>
         </Reveal>
@@ -90,22 +92,57 @@ export default function GreenLight({ count, onLight }) {
   );
 }
 
-/* Scena: zatamnjena tabla sa mašnom; na „lit" se pali zeleno svetlo */
-function Scene({ lit }) {
+/* 3D ledena kocka (public/model/led.js, WebGL). Topi se kako brojač raste do 50.000.
+   Skripta (~1,7 MB) se učitava tek kad se sekcija približi ekranu. */
+let ledScript;
+const loadLed = () =>
+  (ledScript ??= new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = "/model/led.js";
+    el.onload = () => resolve(window.mountIce);
+    el.onerror = () => { ledScript = undefined; reject(new Error("led.js")); };
+    document.head.appendChild(el);
+  }));
+
+function IceCube({ iceRef, onCount }) {
+  const canvasRef = useRef(null);
+  const countRef = useRef(onCount);
+  countRef.current = onCount;
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    let ice = null, cancelled = false;
+
+    const start = () =>
+      loadLed()
+        .then((mountIce) => {
+          if (cancelled) return;
+          ice = mountIce(canvas, {
+            endpoint: "/api/ice",
+            onCount: (n) => countRef.current(n),
+            onError: (e) => console.warn("[ledena kocka]", e.message),
+          });
+          iceRef.current = ice;
+        })
+        .catch(() => !cancelled && setFailed(true));
+
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: "800px 0px" });
+    io.observe(canvas);
+
+    return () => { cancelled = true; io.disconnect(); ice?.destroy(); iceRef.current = null; };
+  }, [iceRef]);
+
   return (
-    <div className={`scene ${lit ? "is-lit" : ""}`}>
-      <div className="scene__rings" aria-hidden="true">
-        {[40, 62, 84, 106].map((s) => <span key={s} style={{ width: `${s}%`, height: `${s}%` }} />)}
-      </div>
-      <div className="scene__panel">
-        <div className="scene__ribbon">
-          <Ribbon size={80} color={lit ? C.lime : "#5b5e48"} />
-        </div>
-      </div>
-      <div className="scene__switch">
-        <div className="scene__knob" />
-        <div className="scene__status">{lit ? "Svetlo gori" : "led još nije otopljen"}</div>
-      </div>
+    <div className={`ice ${failed ? "is-failed" : ""}`}>
+      <div className="ice__glow" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="ice__canvas"
+        aria-label="3D ledena kocka sa zelenim dugmetom; pomerite miš ili prevucite prstom da je okrenete"
+      />
     </div>
   );
 }

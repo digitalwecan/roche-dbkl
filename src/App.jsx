@@ -11,9 +11,17 @@ import FAQ from "./sections/FAQ.jsx";
 import ContactFooter from "./sections/ContactFooter.jsx";
 
 export default function App() {
-  // Brojač zelenih svetala — deli se između Hero kartice i sekcije „Daj zeleno svetlo".
-  // PLACEHOLDER: lokalni broj; pravi deljeni brojač traži backend (sledeća faza).
-  const [count, setCount] = useState(4218);
+  // Zajednički brojač zelenih svetala (api/ice.js) — deli se između Hero kartice i
+  // sekcije „Dajte i vi zeleno svetlo“ (ledena kocka se topi do 50.000 klikova).
+  const [count, setCount] = useState(0);
+  const updateCount = (n) => setCount((c) => Math.max(c, n));
+
+  useEffect(() => {
+    fetch("/api/ice", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && Number.isInteger(d.count) && updateCount(d.count))
+      .catch(() => {});
+  }, []);
 
   // dolazak sa druge stranice na /#sekcija: skroluj kad se sadržaj iscrta
   useEffect(() => {
@@ -31,7 +39,7 @@ export default function App() {
         <Urgency />
         <AboutDBKL />
         <Testimonials />
-        <GreenLight count={count} onLight={() => setCount((c) => c + 1)} />
+        <GreenLight count={count} onCount={updateCount} />
         <Resources />
         <FAQ />
       </main>
