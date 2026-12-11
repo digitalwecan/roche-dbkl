@@ -654,10 +654,33 @@ textarea.field { resize: vertical; min-height: 84px; }
 .pill-btn--ghost:hover { background: rgba(217, 199, 174, .1); }
 
 .gl-counter {
-  display: flex; align-items: center; gap: 16px;
   margin-top: 26px; padding-top: 22px;
   border-top: 1px solid var(--line-light);
 }
+.gl-counter__top { display: flex; align-items: center; gap: 16px; }
+.gl-goal { margin-top: 22px; }
+.gl-goal__head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 14.5px; color: rgba(243, 235, 221, .7);
+}
+.gl-goal__head strong { color: var(--cream); font-weight: 600; }
+.gl-goal__pct { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--lime); font-variant-numeric: tabular-nums; }
+.gl-goal__track {
+  position: relative; height: 6px; margin-top: 10px; border-radius: 999px;
+  background: rgba(243, 235, 221, .1);
+}
+.gl-goal__fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: inherit;
+  background: linear-gradient(90deg, rgba(168, 211, 0, .45), var(--lime));
+  box-shadow: 0 0 14px rgba(168, 211, 0, .55);
+  transition: width 1.2s var(--ease);
+}
+.gl-goal__fill::after {
+  content: ""; position: absolute; right: -5px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+  border-radius: 50%; background: var(--lime);
+  box-shadow: 0 0 0 4px rgba(168, 211, 0, .18), 0 0 16px rgba(168, 211, 0, .9);
+}
+.gl-goal__note { margin-top: 10px; font-size: 13.5px; font-style: italic; color: rgba(243, 235, 221, .5); }
 .gl-counter__badge {
   width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
   display: grid; place-items: center;

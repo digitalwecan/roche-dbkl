@@ -2,6 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import { C } from "../theme/theme.js";
 import { Reveal, Arrow, Ribbon } from "../components/shared.jsx";
 
+const GOAL = 50000;
+const pct = (n) => {
+  const v = (n / GOAL) * 100;
+  return `${v > 0 && v < 1 ? v.toLocaleString("sr-RS", { maximumFractionDigits: 1 }) : Math.floor(v)}%`;
+};
+
 // „1 put“, „2 puta“, „21 put“, „11 puta“…
 export const putaLabel = (n) => (n % 10 === 1 && n % 100 !== 11 ? "put je" : "puta je") + " upaljeno zeleno svetlo";
 
@@ -64,9 +70,8 @@ export default function GreenLight({ count, onCount }) {
           ) : (
             <div className="gl-done reveal" role="status">
               <div className="gl-done__title">Hvala, {form.ime}. Vaše svetlo gori.</div>
-              <p>Podelite ga i pozovite druge da nam se pridruže.</p>
+              <p>Pozovite i druge da nam se pridruže.</p>
               <div className="gl-done__actions">
-                <button className="pill-btn pill-btn--lime">Podelite <Arrow size={14} /></button>
                 <button
                   className="pill-btn pill-btn--ghost"
                   onClick={() => { setDone(false); setForm({ ime: "", prezime: "", poruka: "" }); }}
@@ -78,12 +83,32 @@ export default function GreenLight({ count, onCount }) {
           )}
 
           <div className="gl-counter">
-            <span className="gl-counter__badge" aria-hidden="true">
-              <Ribbon size={24} color={C.lime} />
-            </span>
-            <div>
-              <div className="gl-counter__num">{count.toLocaleString("sr-RS")}</div>
-              <div className="gl-counter__label">{putaLabel(count)}</div>
+            <div className="gl-counter__top">
+              <span className="gl-counter__badge" aria-hidden="true">
+                <Ribbon size={24} color={C.lime} />
+              </span>
+              <div>
+                <div className="gl-counter__num">{count.toLocaleString("sr-RS")}</div>
+                <div className="gl-counter__label">{putaLabel(count)}</div>
+              </div>
+            </div>
+
+            <div className="gl-goal">
+              <div className="gl-goal__head">
+                <span>Cilj: <strong>{GOAL.toLocaleString("sr-RS")}</strong> zelenih svetala</span>
+                <span className="gl-goal__pct">{pct(count)}</span>
+              </div>
+              <div
+                className="gl-goal__track"
+                role="progressbar"
+                aria-label="Napredak ka cilju od 50.000 zelenih svetala"
+                aria-valuemin={0}
+                aria-valuemax={GOAL}
+                aria-valuenow={count}
+              >
+                <span className="gl-goal__fill" style={{ width: `${count > 0 ? Math.max(1, (count / GOAL) * 100) : 0}%` }} />
+              </div>
+              <p className="gl-goal__note">Kada dostignemo cilj, led se potpuno topi.</p>
             </div>
           </div>
         </Reveal>
