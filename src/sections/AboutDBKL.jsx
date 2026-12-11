@@ -208,6 +208,112 @@ function PatientPath({ shown }) {
   );
 }
 
+/* ── Mobilna verzija Puta pacijenta: vertikalni tok sa račvanjem ── */
+function MobileNode({ title, text, shown, delay }) {
+  return (
+    <div style={{
+      textAlign: "center", maxWidth: 320, margin: "0 auto",
+      opacity: shown ? 1 : 0,
+      transform: shown ? "translateY(0)" : "translateY(14px)",
+      transition: `opacity .6s ease ${delay}ms, transform .6s ease ${delay}ms`,
+    }}>
+      <div style={{ width: 16, height: 16, borderRadius: "50%", background: C.brown, margin: "0 auto" }} />
+      <h3 style={{ fontFamily: FONT.serif, fontSize: 22, fontWeight: 700, color: C.brown, marginTop: 12, lineHeight: 1.2 }}>
+        {title}
+      </h3>
+      <p style={{ fontSize: 15, lineHeight: 1.6, color: C.ink, opacity: 0.75, marginTop: 8 }}>
+        {text}
+      </p>
+    </div>
+  );
+}
+
+function MobileConnector({ shown, delay }) {
+  return (
+    <div style={{
+      width: 2, height: 44, margin: "14px auto", background: C.lime,
+      transformOrigin: "top",
+      transform: shown ? "scaleY(1)" : "scaleY(0)",
+      transition: `transform .5s cubic-bezier(.4,0,.2,1) ${delay}ms`,
+    }} />
+  );
+}
+
+function MobileBranch({ good, title, text, shown, delay }) {
+  return (
+    <div style={{ padding: "0 6px" }}>
+      <div style={{
+        height: "100%",
+        textAlign: "center",
+        background: good ? "#F3F9DE" : C.cream,
+        border: `1px solid ${good ? "rgba(168,211,0,.45)" : C.beige}`,
+        borderRadius: 18,
+        padding: "20px 12px 22px",
+        opacity: shown ? 1 : 0,
+        transform: shown ? "translateY(0)" : "translateY(14px)",
+        transition: `opacity .6s ease ${delay}ms, transform .6s ease ${delay}ms`,
+      }}>
+        {good ? (
+          <div style={{
+            width: 16, height: 16, borderRadius: "50%", background: C.lime, margin: "0 auto",
+            boxShadow: "0 0 0 7px rgba(168,211,0,.25), 0 0 0 14px rgba(168,211,0,.1)",
+          }} />
+        ) : (
+          <div style={{
+            width: 16, height: 16, borderRadius: "50%", background: C.beige, margin: "0 auto",
+            display: "grid", placeItems: "center",
+          }}>
+            <div style={{ width: 8, height: 8, borderRadius: "50%", background: C.brown, opacity: 0.5 }} />
+          </div>
+        )}
+        <h3 style={{
+          fontFamily: FONT.serif, fontSize: 19, lineHeight: 1.2,
+          fontWeight: good ? 700 : 600,
+          color: good ? C.limeDeep : C.brown,
+          opacity: good ? 1 : 0.75,
+          marginTop: 16,
+        }}>
+          {title}
+        </h3>
+        <p style={{ fontSize: 14, lineHeight: 1.55, color: C.ink, opacity: good ? 0.8 : 0.62, marginTop: 8 }}>
+          {text}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function MobilePatientPath({ shown }) {
+  const fork = (d, color, width, delay) => (
+    <path d={d} pathLength="1" stroke={color} strokeWidth={width} fill="none" strokeLinecap="round"
+      vectorEffect="non-scaling-stroke"
+      style={{
+        strokeDasharray: 1,
+        strokeDashoffset: shown ? 0 : 1,
+        transition: `stroke-dashoffset .7s cubic-bezier(.4,0,.2,1) ${delay}ms`,
+      }} />
+  );
+
+  return (
+    <div className="pp-mobile" style={{ maxWidth: 440, margin: "0 auto", padding: "0 18px" }}>
+      <MobileNode title="Dijagnoza" text={TOOLTIPS.diag.text} shown={shown} delay={100} />
+      <MobileConnector shown={shown} delay={500} />
+      <MobileNode title="Prva linija terapije" text={TOOLTIPS.line1.text} shown={shown} delay={800} />
+
+      <svg viewBox="0 0 300 70" preserveAspectRatio="none"
+        style={{ display: "block", width: "100%", height: 70, marginTop: 14 }}>
+        {fork("M 150,0 C 150,40 75,30 75,70", C.lime, 2, 1200)}
+        {fork("M 150,0 C 150,40 225,30 225,70", C.beige, 1.6, 1200)}
+      </svg>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+        <MobileBranch good title="Odsustvo bolesti" text={TOOLTIPS.rem.text} shown={shown} delay={1700} />
+        <MobileBranch title="Povratak bolesti" text={TOOLTIPS.rel.text} shown={shown} delay={1900} />
+      </div>
+    </div>
+  );
+}
+
 export default function AboutDBKL() {
   const [pathRef, pathShown] = useReveal();
 
@@ -263,8 +369,11 @@ export default function AboutDBKL() {
           </p>
         </div>
 
-        <div ref={pathRef} style={{ padding: "64px 0 88px" }}>
-          <PatientPath shown={pathShown} />
+        <div ref={pathRef} className="pp-wrap" style={{ padding: "64px 0 88px" }}>
+          <div className="pp-desktop">
+            <PatientPath shown={pathShown} />
+          </div>
+          <MobilePatientPath shown={pathShown} />
         </div>
       </section>
     </>

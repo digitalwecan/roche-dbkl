@@ -169,8 +169,14 @@ a { text-decoration: none; color: inherit; }
 .mobile-navlink:hover { background: rgba(168,211,0,.08); color: var(--lime-deep); }
 .mobile-navlink:last-child { border-bottom: none; }
 
+/* --- Put pacijenta: desktop SVG / mobilni vertikalni tok --- */
+.pp-mobile { display: none; }
+
 /* --- responsive (mobilni) --- */
 @media (max-width: 820px) {
+  .pp-desktop { display: none !important; }
+  .pp-mobile { display: block !important; }
+  .pp-wrap { padding: 44px 0 64px !important; }
   .hero-h1 { font-size: 64px !important; letter-spacing: -1.5px !important; }
   .hero-stroke { -webkit-text-stroke-width: 1px; }
   .hero-grid { grid-template-columns: 1fr !important; }
