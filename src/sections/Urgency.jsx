@@ -22,13 +22,13 @@ const STATS = [
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
 export default function Urgency() {
-  const [gridRef, gridShown] = useReveal(0.25);
+  const [listRef, listShown] = useReveal(0.2);
   const [counts, setCounts] = useState([0, 0, 0]);
   const ran = useRef(false);
 
-  // brojanje do ciljne vrednosti kad grid uđe u ekran
+  // brojanje do ciljne vrednosti kad brojke uđu u ekran
   useEffect(() => {
-    if (!gridShown || ran.current) return;
+    if (!listShown || ran.current) return;
     ran.current = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCounts(STATS.map((s) => s.target));
@@ -36,7 +36,7 @@ export default function Urgency() {
     }
     STATS.forEach((stat, i) => {
       setTimeout(() => {
-        const dur = 1400, t0 = performance.now();
+        const dur = 1500, t0 = performance.now();
         const tick = (now) => {
           const t = clamp01((now - t0) / dur);
           const v = Math.round((1 - Math.pow(1 - t, 3)) * stat.target);
@@ -44,21 +44,25 @@ export default function Urgency() {
           if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-      }, i * 160);
+      }, i * 220);
     });
-  }, [gridShown]);
+  }, [listShown]);
 
   return (
     <section id="brojke" className="section urgency grain">
       <div className="container">
-        <div ref={gridRef} className="stat-grid">
+        <div ref={listRef} className="figures">
           {STATS.map((stat, i) => (
-            <div key={i} className={`rv ${gridShown ? "is-in" : ""}`} style={{ "--d": `${i * 120}ms` }}>
-              <div className="stat-card">
-                <div className="stat-card__num">{counts[i]}</div>
-                <div className="stat-card__unit">{stat.unit}</div>
-                <p className="stat-card__desc">{stat.desc}</p>
+            <div
+              key={i}
+              className={`figure rv ${listShown ? "is-in" : ""}`}
+              style={{ "--d": `${i * 160}ms` }}
+            >
+              <div className="figure__value">
+                <span className="figure__num">{counts[i]}</span>
+                <span className="figure__unit">{stat.unit}</span>
               </div>
+              <p className="figure__desc">{stat.desc}</p>
             </div>
           ))}
         </div>

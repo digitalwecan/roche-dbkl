@@ -11,7 +11,7 @@ export default function ContactFooter() {
             Dajmo
             <em>zeleno svetlo</em>
           </div>
-          <a href="#podrzi" className="btn btn--primary">
+          <a href="/#podrzi" className="btn btn--primary">
             Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
           </a>
         </div>

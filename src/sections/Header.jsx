@@ -2,15 +2,16 @@ import React, { useState, useEffect } from "react";
 import { Arrow } from "../components/shared.jsx";
 
 export const NAV = [
-  ["O bolesti", "#o-bolesti"],
-  ["Brojke", "#brojke"],
-  ["Put pacijenta", "#put-pacijenta"],
-  ["Priče", "#price"],
-  ["Resursi", "#resursi"],
-  ["Pitanja", "#pitanja"],
+  ["O bolesti", "/#o-bolesti"],
+  ["Brojke", "/#brojke"],
+  ["Put pacijenta", "/#put-pacijenta"],
+  ["Priče", "/#price"],
+  ["Blog", "/#resursi"],
+  ["Pitanja", "/#pitanja"],
 ];
 
-export default function Header() {
+// solid = svetao meni od početka (stranice bez tamnog hero dela, npr. blog)
+export default function Header({ solid = false }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,9 +39,9 @@ export default function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className={`site-header ${scrolled || open ? "is-light" : ""} ${open ? "menu-open" : ""}`}>
+    <header className={`site-header ${solid || scrolled || open ? "is-light" : ""} ${open ? "menu-open" : ""}`}>
       <div className="nav-shell">
-        <a href="#top" className="brand" onClick={close} aria-label="Dajmo zeleno svetlo — na vrh">
+        <a href={solid ? "/" : "#top"} className="brand" onClick={close} aria-label="Dajmo zeleno svetlo — početna">
           <span className="lockup">
             <span className="lockup__a">Dajmo</span>
             <span className="lockup__b">zeleno svetlo</span>
@@ -54,7 +55,7 @@ export default function Header() {
         </nav>
 
         <div className="nav-actions">
-          <a href="#podrzi" className="nav-cta" onClick={close}>
+          <a href="/#podrzi" className="nav-cta" onClick={close}>
             Podrži <Arrow size={14} />
           </a>
           <button
@@ -77,7 +78,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a href="#podrzi" className="btn btn--primary btn--block" onClick={close} tabIndex={open ? 0 : -1}>
+        <a href="/#podrzi" className="btn btn--primary btn--block" onClick={close} tabIndex={open ? 0 : -1}>
           Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
         </a>
       </div>

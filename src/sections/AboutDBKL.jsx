@@ -1,34 +1,21 @@
 import React, { useRef, useState, useEffect } from "react";
 import { C, FONT } from "../theme/theme.js";
-import { useReveal, Reveal, Arrow, Ribbon } from "../components/shared.jsx";
+import { useReveal, Reveal, Arrow } from "../components/shared.jsx";
 
-const CARDS = [
+const ITEMS = [
   {
     title: "Šta je DBKL?",
     text: "Difuzni B-krupnoćelijski limfom je najčešći agresivni oblik limfoma — raka limfnog sistema. Razvija se brzo, ali je potencijalno izlečiv kada se reaguje na vreme.",
-    bg: "#E2F2A8",
   },
   {
     title: "Zašto je agresivan?",
     text: "„Agresivan\" znači da bolest brzo napreduje. Upravo zato ne ostavlja prostor za čekanje — odlaganje smanjuje šansu za trajan oporavak.",
-    bg: "#F4DEC4",
   },
   {
     title: "Zašto je prvi trenutak presudan?",
     text: "Prva linija terapije je momenat sa najvećom šansom. Adekvatan početak čuva kvalitet života i smanjuje potrebu za kompleksnijim, kasnijim lečenjem.",
-    bg: "#E6E0D6",
   },
 ];
-
-function InfoCard({ title, text, bg }) {
-  return (
-    <article className="dbkl-card" style={{ background: bg }}>
-      <span className="dbkl-card__ribbon"><Ribbon size={30} color={C.brown} /></span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </article>
-  );
-}
 
 /* Tooltip podaci za svaki čvor */
 const TOOLTIPS = {
@@ -291,24 +278,35 @@ export default function AboutDBKL() {
     <>
       {/* ════ Deo 1: Šta je DBKL ════ */}
       <section id="o-bolesti" className="section about grain grain--soft">
-        <div className="container">
-          <Reveal className="sec-head">
-            <h2 className="h-section">Šta je DBKL i <em>zašto vreme odlučuje</em></h2>
-          </Reveal>
-
-          <div className="dbkl-cards">
-            {CARDS.map((card, i) => (
-              <Reveal key={i} delay={i * 110}>
-                <InfoCard {...card} />
-              </Reveal>
-            ))}
+        <div className="container about-grid">
+          <div className="about-aside">
+            <Reveal>
+              <h2 className="h-section">Šta je DBKL i <em>zašto vreme odlučuje</em></h2>
+            </Reveal>
+            <Reveal delay={120}>
+              <figure className="about-photo">
+                <img
+                  src="/img/masna.jpg"
+                  alt="Ruka drži zelenu mašnu, simbol svesti o limfomu"
+                  width="900" height="906" loading="lazy"
+                />
+              </figure>
+            </Reveal>
           </div>
 
-          <Reveal className="about__cta">
-            <a href="#brojke" className="btn btn--dark">
-              Pogledaj šta to znači u brojkama <span className="btn__icon"><Arrow /></span>
-            </a>
-          </Reveal>
+          <div className="about-list">
+            {ITEMS.map((item, i) => (
+              <Reveal key={i} className="about-item" delay={i * 90}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </Reveal>
+            ))}
+            <Reveal>
+              <a href="/#brojke" className="text-link">
+                Pogledaj šta to znači u brojkama <Arrow />
+              </a>
+            </Reveal>
+          </div>
         </div>
       </section>
 

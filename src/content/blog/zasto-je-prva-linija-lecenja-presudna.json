@@ -1,0 +1,94 @@
+{
+  "slug": "zasto-je-prva-linija-lecenja-presudna",
+  "order": 2,
+  "title": "Zašto je prva linija lečenja presudna?",
+  "excerpt": "Kada se postavi dijagnoza DBKL-a, prvo pitanje koje se nameće glasi: šta sada? Odgovor počinje pojmom koji pacijenti i porodice često čuju od lekara, a retko im se objasni do kraja: prva linija terapije.",
+  "lead": "Kada se postavi dijagnoza DBKL-a, prvo pitanje koje se nameće glasi: šta sada? Odgovor počinje pojmom koji pacijenti i porodice često čuju od lekara, a retko im se objasni do kraja: prva linija terapije.",
+  "cover": "/blog/zasto-je-prva-linija-lecenja-presudna.jpg",
+  "ogImage": "/blog/zasto-je-prva-linija-lecenja-presudna-og.jpg",
+  "readingMinutes": 2,
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Šta je prva linija terapije?"
+    },
+    {
+      "t": "p",
+      "html": "Prva linija je prvo lečenje koje pacijent dobija nakon što je dijagnoza potvrđena i određen stadijum bolesti. Hematolog je bira na osnovu vrste i stadijuma bolesti, prognostičkih faktora i opšteg stanja pacijenta."
+    },
+    {
+      "t": "h2",
+      "text": "Šta je cilj prve linije?"
+    },
+    {
+      "t": "p",
+      "html": "Kod DBKL-a cilj lečenja je izlečenje, odnosno dugotrajno odsustvo bolesti. Prva linija terapije dovodi do izlečenja kod oko <strong>60–70% pacijenata</strong> [1]."
+    },
+    {
+      "t": "h2",
+      "text": "Zašto je prvi izbor toliko važan?"
+    },
+    {
+      "t": "p",
+      "html": "Prva linija je trenutak sa najvećom šansom, iz nekoliko razloga:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "<strong>Organizam je na početku lečenja u najboljem stanju.</strong> Tada ima najviše snage i rezervi da odgovori na terapiju.",
+        "<strong>Od prvog izbora zavisi dalji tok lečenja.</strong> Adekvatan početak čuva kvalitet života i smanjuje potrebu za složenijim, kasnijim lečenjem.",
+        "<strong>DBKL je agresivan limfom.</strong> Napreduje brzo, pa je važno da lečenje počne bez nepotrebnog odlaganja."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Šta znači „pravovremeno“ i „savremeno“ lečenje?"
+    },
+    {
+      "t": "p",
+      "html": "<strong>Pravovremeno</strong> znači da lečenje počinje čim su dijagnoza potvrđena i stadijum određen, bez nepotrebnog čekanja."
+    },
+    {
+      "t": "p",
+      "html": "<strong>Savremeno</strong> znači da je lečenje usklađeno sa aktuelnim stručnim smernicama za DBKL [1] i primenjeno od samog početka, u prvoj liniji."
+    },
+    {
+      "t": "p",
+      "html": "Kada se ova dva uslova ispune, lečenje otvara put ka dugotrajnom odsustvu bolesti i povratku životu kakav je bio pre dijagnoze."
+    },
+    {
+      "t": "h2",
+      "text": "Šta mogu pacijent i porodica?"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "<strong>Javiti se lekaru na vreme.</strong> Uvećani limfni čvorovi, povišena temperatura, noćno znojenje ili neobjašnjiv gubitak težine koji traju razlog su za pregled.",
+        "<strong>Postaviti pitanja hematologu.</strong> Šta je cilj lečenja, kako će se pratiti odgovor na terapiju i šta se može očekivati tokom lečenja.",
+        "<strong>Ne ostati sam.</strong> Podrška porodice i bliskih ljudi važan je deo svakog lečenja."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Zašto kampanja govori o prvoj liniji?"
+    },
+    {
+      "t": "p",
+      "html": "Kampanja <strong>„Dajmo zeleno svetlo“</strong> želi da podigne svest o značaju pravovremenog i savremenog lečenja od samog početka, jer verujemo da svaki pacijent sa DBKL-om zaslužuje najbolju moguću šansu u trenutku kada se ona najviše računa."
+    },
+    {
+      "t": "cta",
+      "html": "<strong>Podrži inicijativu:</strong> u sekciji „Daj zeleno svetlo“ ostavi svoje ime i pridruži se ljudima koji poručuju donosiocima odluka da pravovremeno i savremeno lečenje DBKL-a ne sme više da čeka."
+    },
+    {
+      "t": "sources",
+      "items": [
+        "Tilly H. i sar. Diffuse large B-cell lymphoma (DLBCL): ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Annals of Oncology 2015;26(Suppl 5):v116–v125."
+      ]
+    },
+    {
+      "t": "note",
+      "html": "<em>Ovaj tekst ima informativni karakter i ne predstavlja medicinski savet. Za sva pitanja o dijagnozi i lečenju obratite se svom lekaru.</em>"
+    }
+  ]
+}

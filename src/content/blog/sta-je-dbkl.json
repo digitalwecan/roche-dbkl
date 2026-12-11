@@ -1,0 +1,128 @@
+{
+  "slug": "sta-je-dbkl",
+  "order": 1,
+  "title": "Šta je DBKL? Najčešći agresivni limfom i značaj pravovremenog lečenja",
+  "excerpt": "Kada neko prvi put čuje skraćenicu DBKL, ona najčešće ne znači ništa. A onda, jednog dana, postane reč koja se iznenada tiče njega ili nekoga koga voli. Zato je važno da o ovoj bolesti znamo na vreme: šta je, kako se prepoznaje i zašto kod nje svaki dan ima težinu.",
+  "lead": "Kada neko prvi put čuje skraćenicu DBKL, ona najčešće ne znači ništa. A onda, jednog dana, postane reč koja se iznenada tiče njega ili nekoga koga voli. Zato je važno da o ovoj bolesti znamo na vreme: šta je, kako se prepoznaje i zašto kod nje svaki dan ima težinu.",
+  "cover": "/blog/sta-je-dbkl.jpg",
+  "ogImage": "/blog/sta-je-dbkl-og.jpg",
+  "readingMinutes": 4,
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Šta znači DBKL?"
+    },
+    {
+      "t": "p",
+      "html": "DBKL je skraćenica za <strong>difuzni B-krupnoćelijski limfom</strong>. To je vrsta limfoma – raka limfnog sistema, mreže limfnih čvorova i sudova koja je deo našeg imunskog sistema i pomaže organizmu da se brani od infekcija."
+    },
+    {
+      "t": "p",
+      "html": "Kod DBKL-a se jedna vrsta belih krvnih zrnaca, <strong>B-limfociti</strong>, menja i počinje nekontrolisano da se umnožava. Promenjene ćelije su krupnije od zdravih (otuda „krupnoćelijski“) i šire se kroz limfni čvor tako da narušavaju njegovu normalnu građu (otuda „difuzni“)."
+    },
+    {
+      "t": "p",
+      "html": "DBKL je <strong>najčešći oblik ne-Hodžkinovog limfoma</strong> – čini otprilike trećinu svih slučajeva [1][2]. Može se javiti u bilo kom životnom dobu, ali je najčešći kod starijih osoba: medijana starosti pri dijagnozi je oko 65 godina [1][3]."
+    },
+    {
+      "t": "h2",
+      "text": "Zašto se zove „agresivan“ limfom?"
+    },
+    {
+      "t": "p",
+      "html": "Limfomi se dele na one koji rastu sporo i one koji napreduju brzo. DBKL spada u <strong>agresivne limfome</strong>: bolest se razvija u roku od nekoliko nedelja ili meseci, a ne godina."
+    },
+    {
+      "t": "p",
+      "html": "Brz tok bolesti ima i drugu stranu. Upravo zato što brzo raste, DBKL je bolest na koju se može snažno delovati. <strong>Kada se reaguje na vreme, DBKL je potencijalno izlečiv.</strong>"
+    },
+    {
+      "t": "h2",
+      "text": "Na koje znakove treba obratiti pažnju?"
+    },
+    {
+      "t": "p",
+      "html": "Simptomi zavise od toga gde se bolest razvija, ali najčešće uključuju:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "<strong>bezbolno uvećane limfne čvorove</strong> – na vratu, ispod pazuha ili u preponama, koji ne nestaju posle nekoliko nedelja;",
+        "<strong>povišenu temperaturu</strong> (iznad 38 °C) bez jasnog razloga, poput infekcije;",
+        "<strong>obilno noćno znojenje</strong>;",
+        "<strong>gubitak telesne težine</strong> (više od 10% telesne mase u roku od šest meseci) koji nije namerno izazvan;",
+        "<strong>izraženi umor</strong> i opštu slabost;",
+        "tegobe u stomaku, grudima ili drugim delovima tela, ako je bolest zahvatila organe van limfnih čvorova."
+      ]
+    },
+    {
+      "t": "p",
+      "html": "Nijedan od ovih znakova sam po sebi ne znači da je u pitanju limfom – mnogo češće ih izazivaju bezazlenija stanja. Ali ako traju ili se ponavljaju, to je razlog da se javite lekaru i ne odlažete pregled."
+    },
+    {
+      "t": "p",
+      "html": "Kada se jave zajedno, povišena temperatura, noćno znojenje i gubitak težine u medicini se nazivaju „B simptomima“ i lekaru su važan putokaz [1]."
+    },
+    {
+      "t": "h2",
+      "text": "Kako se postavlja dijagnoza?"
+    },
+    {
+      "t": "p",
+      "html": "Jedini pouzdan način da se potvrdi DBKL jeste <strong>biopsija</strong> – uzimanje uzorka uvećanog limfnog čvora ili zahvaćenog tkiva, najbolje uklanjanjem celog čvora, a uzorak zatim pregleda hematopatolog; sama punkcija tankom iglom obično nije dovoljna [1]. Nakon toga se radi niz pregleda (PET-CT snimanje, analize krvi, a ponekad i pregled koštane srži) kako bi se utvrdilo koliko je bolest proširena, odnosno u kom je <strong>stadijumu</strong>."
+    },
+    {
+      "t": "p",
+      "html": "Sve ove informacije zajedno pomažu hematologu da odabere najbolji plan lečenja za svakog pacijenta pojedinačno. Na prognozu utiču i starost iznad 60 godina, uznapredovali stadijum, povišen nivo laktat-dehidrogenaze (LDH) u krvi, opšte stanje pacijenta i zahvaćenost organa van limfnih čvorova, što se zbirno procenjuje Međunarodnim prognostičkim indeksom (IPI) [1]."
+    },
+    {
+      "t": "h2",
+      "text": "Zašto vreme odlučuje?"
+    },
+    {
+      "t": "p",
+      "html": "Kod DBKL-a, <strong>prva linija terapije je trenutak sa najvećom šansom</strong>. Tada organizam ima najviše snage i resursa da odgovori na lečenje. Adekvatan početak čuva kvalitet života i smanjuje potrebu za kompleksnijim, kasnijim lečenjem."
+    },
+    {
+      "t": "p",
+      "html": "Prva linija terapije dovodi do izlečenja kod oko <strong>60–70% pacijenata</strong> [1], i zato je ona najvažniji korak lečenja."
+    },
+    {
+      "t": "p",
+      "html": "Zato nije važno samo <em>da li</em> će pacijent biti lečen, već i <em>kada</em> i <em>kako</em>. Pravovremeno i savremeno lečenje od samog početka otvara put ka dugotrajnom odsustvu bolesti i povratku životu kakav je bio pre dijagnoze."
+    },
+    {
+      "t": "h2",
+      "text": "Kakva je slika u Srbiji?"
+    },
+    {
+      "t": "p",
+      "html": "Svake godine u Srbiji DBKL dobije oko <strong>350 do 450 ljudi</strong>, a broj obolelih, nažalost, raste iz godine u godinu. Tokom 2027. godine može se očekivati da će više od <strong>500 osoba</strong> oboleti [4]. Kada se posmatraju svi hematološki maligniteti, u Srbiji godišnje oko <strong>2.800 ljudi</strong> dobije dijagnozu, a oko <strong>1.100</strong> izgubi život [4]."
+    },
+    {
+      "t": "h2",
+      "text": "Zašto je ova tema važna"
+    },
+    {
+      "t": "p",
+      "html": "Kampanja <strong>„Dajmo zeleno svetlo“</strong> postoji zato što verujemo da svaki pacijent sa DBKL-om zaslužuje najbolju moguću šansu – na samom početku lečenja, kada se ona najviše računa."
+    },
+    {
+      "t": "cta",
+      "html": "<strong>Podrži inicijativu:</strong> u sekciji „Daj zeleno svetlo“ ostavi svoje ime i pridruži se ljudima koji poručuju donosiocima odluka da pravovremeno i savremeno lečenje DBKL-a ne sme više da čeka."
+    },
+    {
+      "t": "sources",
+      "items": [
+        "Tilly H. i sar. Diffuse large B-cell lymphoma (DLBCL): ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Annals of Oncology 2015;26(Suppl 5):v116–v125.",
+        "WHO Classification of Haematolymphoid Tumours, 5. izdanje, 2022.",
+        "National Cancer Institute, SEER program – statistika ne-Hodžkinovog limfoma.",
+        "Udruženje pacijenata LIPA, podaci objavljeni u članku „Region i Evropa leče, Srbija i dalje čeka“, Nedeljnik, 7. oktobar 2026."
+      ]
+    },
+    {
+      "t": "note",
+      "html": "<em>Ovaj tekst ima informativni karakter i ne predstavlja medicinski savet. Za sva pitanja o dijagnozi i lečenju obratite se svom lekaru.</em>"
+    }
+  ]
+}
