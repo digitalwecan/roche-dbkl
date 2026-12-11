@@ -886,7 +886,7 @@ textarea.field { resize: vertical; min-height: 84px; }
   color: var(--cream);
 }
 .foot-word em { display: block; font-style: italic; color: var(--lime); text-shadow: var(--lime-glow); margin-left: -.03em; }
-.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 40px; padding: 48px 0; border-top: 1px solid var(--line-light); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding: 48px 0; border-top: 1px solid var(--line-light); }
 .foot-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(217, 199, 174, .7); margin-bottom: 16px; }
 .foot-text { font-size: 15.5px; line-height: 1.7; color: rgba(243, 235, 221, .78); max-width: 420px; }
 .foot-contact { display: grid; gap: 10px; font-size: 15px; color: rgba(243, 235, 221, .72); }
@@ -914,7 +914,6 @@ textarea.field { resize: vertical; min-height: 84px; }
   .about-photo { aspect-ratio: 16 / 9; max-width: 720px; }
   .faq-head { position: static; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
-  .foot-grid > :first-child { grid-column: 1 / -1; }
 }
 
 /* tablet portret i telefoni: put pacijenta prelazi u vertikalni tok */

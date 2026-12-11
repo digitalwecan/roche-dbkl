@@ -20,16 +20,8 @@ export default function ContactFooter() {
           <div>
             <span className="foot-label">O kampanji</span>
             <p className="foot-text">
-              Kampanju sprovodi Institut za primenu inovacionih praksi (IPIP), uz podršku
-              kompanije Roche Srbija.
+              Kampanju sprovodi Institut za primenu inovacionih praksi (IPIP).
             </p>
-          </div>
-          <div>
-            <span className="foot-label">Kontakt</span>
-            <div className="foot-contact">
-              <div>Za medije: <span>press@ — placeholder</span></div>
-              <div>Opšti kontakt: <span>email — placeholder</span></div>
-            </div>
           </div>
           <div>
             <span className="foot-label">Navigacija</span>
