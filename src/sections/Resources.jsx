@@ -11,7 +11,6 @@ export default function Resources() {
       <div className="container">
         <Reveal className="sec-head">
           <h2 className="h-section">Tekstovi <em>o DBKL-u</em></h2>
-          <p className="lead">Medijski prilozi i provereni izvori o DBKL-u i savremenom lečenju.</p>
         </Reveal>
 
         <div className="post-grid">

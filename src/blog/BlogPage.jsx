@@ -25,7 +25,7 @@ function Block({ b, hasSources }) {
         <aside className="article-cta">
           <p dangerouslySetInnerHTML={{ __html: b.html }} />
           <a href="/#podrzi" className="btn btn--primary">
-            Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
+            Dajte zeleno svetlo <span className="btn__icon"><Arrow /></span>
           </a>
         </aside>
       );

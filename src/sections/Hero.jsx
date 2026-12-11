@@ -47,9 +47,9 @@ export default function Hero({ count }) {
             </p>
             <div className="hero__ctas">
               <a href="#podrzi" className="btn btn--primary">
-                Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
+                Dajte zeleno svetlo <span className="btn__icon"><Arrow /></span>
               </a>
-              <a href="#o-bolesti" className="btn btn--glass">Saznaj zašto je ovo važno</a>
+              <a href="#o-bolesti" className="btn btn--glass">Saznajte zašto je ovo važno</a>
             </div>
           </div>
 
@@ -59,7 +59,7 @@ export default function Hero({ count }) {
             </div>
             <div className="hero-card__num">{count.toLocaleString("sr-RS")}</div>
             <div className="hero-card__label">ljudi je već dalo zeleno svetlo</div>
-            <div className="hero-card__link">Pridruži se <Arrow size={15} /></div>
+            <div className="hero-card__link">Pridružite se i vi <Arrow size={15} /></div>
           </a>
         </div>
       </div>

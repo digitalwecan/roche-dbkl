@@ -5,7 +5,7 @@ const QA = [
   ["Šta je DBKL i koliko je čest?", "Difuzni B-krupnoćelijski limfom je najčešći agresivni oblik limfoma. Više o samoj bolesti pročitajte u sekciji „Šta je DBKL\"."],
   ["Šta znači „pravovremeno i savremeno lečenje\"?", "Reč je o kategoriji savremenih terapijskih pristupa primenjenih na samom početku lečenja, koji povećavaju šansu za dugotrajno odsustvo bolesti."],
   ["Zašto je prva linija terapije toliko važna?", "Prvi izbor terapije najviše utiče na ishod. Adekvatan početak čuva kvalitet života i smanjuje potrebu za kompleksnijim kasnijim lečenjima."],
-  ["Kako mogu da podržim kampanju?", "Najjednostavnije — u sekciji „Daj zeleno svetlo\" ostavi svoje ime i pridruži se javnoj podršci pravovremenom lečenju."],
+  ["Kako mogu da podržim kampanju?", "Najjednostavnije — u sekciji „Dajte i vi zeleno svetlo“ pružite podršku i pridružite se ljudima koji traže pravovremeno lečenje."],
 ];
 
 export default function FAQ() {

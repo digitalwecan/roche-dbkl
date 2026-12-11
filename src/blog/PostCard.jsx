@@ -12,7 +12,7 @@ export default function PostCard({ post }) {
         <span className="post-card__meta">{post.readingMinutes} min čitanja</span>
         <h3 className="post-card__title">{post.title}</h3>
         <p className="post-card__excerpt">{post.excerpt}</p>
-        <span className="post-card__link">Pročitaj tekst <Arrow size={15} /></span>
+        <span className="post-card__link">Pročitajte tekst <Arrow size={15} /></span>
       </div>
     </a>
   );

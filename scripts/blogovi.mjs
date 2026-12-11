@@ -87,7 +87,12 @@ async function convert(file) {
     // pasusi
     const h = clean(inner);
     if (/^Ovaj tekst ima informativni karakter/i.test(text)) { blocks.push({ t: "note", html: h }); continue; }
-    if (/^Podrži inicijativu/i.test(text)) { blocks.push({ t: "cta", html: h }); continue; }
+    if (/^Podrži inicijativu/i.test(text)) {
+      // poziv u zelenoj kartici: „Pružite podršku …“ (vi forma, bez „ostavi svoje ime“)
+      const rest = h.replace(/^<strong>[^<]*<\/strong>\s*/, "").replace(/^[\s\S]*?pridruži se\s+/i, "");
+      blocks.push({ t: "cta", html: `<strong>Pružite podršku</strong> i pridružite se ${rest}` });
+      continue;
+    }
     if (!lead) { lead = h; continue; }
     blocks.push({ t: "p", html: h });
   }

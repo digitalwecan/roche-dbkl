@@ -56,7 +56,7 @@ export default function Header({ solid = false }) {
 
         <div className="nav-actions">
           <a href="/#podrzi" className="nav-cta" onClick={close}>
-            Podrži <Arrow size={14} />
+            Podržite <Arrow size={14} />
           </a>
           <button
             className="menu-btn"
@@ -79,7 +79,7 @@ export default function Header({ solid = false }) {
           ))}
         </nav>
         <a href="/#podrzi" className="btn btn--primary btn--block" onClick={close} tabIndex={open ? 0 : -1}>
-          Daj zeleno svetlo <span className="btn__icon"><Arrow /></span>
+          Dajte zeleno svetlo <span className="btn__icon"><Arrow /></span>
         </a>
       </div>
     </header>

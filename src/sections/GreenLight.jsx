@@ -27,7 +27,7 @@ export default function GreenLight({ count, onLight }) {
 
         <Reveal delay={120}>
           <h2 className={`h-section h-section--light ${lit ? "is-lit" : ""}`}>
-            Daj <em>zeleno svetlo</em>
+            Dajte i vi <em>zeleno svetlo</em>
           </h2>
           <p className="gl-sub">Zajedno topimo led i otvaramo put.</p>
           <p className="gl-text">
@@ -56,15 +56,15 @@ export default function GreenLight({ count, onLight }) {
                   value={form.poruka} onChange={(e) => setForm({ ...form, poruka: e.target.value })} />
               </label>
               <button type="submit" className="btn btn--primary btn--block" disabled={!valid}>
-                Upali zeleno svetlo <span className="btn__icon"><Arrow /></span>
+                Upalite zeleno svetlo <span className="btn__icon"><Arrow /></span>
               </button>
             </form>
           ) : (
             <div className="gl-done reveal" role="status">
-              <div className="gl-done__title">Hvala, {form.ime}. Tvoje svetlo gori.</div>
-              <p>Podeli ga i pozovi druge da nam se pridruže.</p>
+              <div className="gl-done__title">Hvala, {form.ime}. Vaše svetlo gori.</div>
+              <p>Podelite ga i pozovite druge da nam se pridruže.</p>
               <div className="gl-done__actions">
-                <button className="pill-btn pill-btn--lime">Podeli <Arrow size={14} /></button>
+                <button className="pill-btn pill-btn--lime">Podelite <Arrow size={14} /></button>
                 <button
                   className="pill-btn pill-btn--ghost"
                   onClick={() => { setDone(false); setForm({ ime: "", prezime: "", poruka: "" }); }}

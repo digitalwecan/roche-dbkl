@@ -303,7 +303,7 @@ export default function AboutDBKL() {
             ))}
             <Reveal>
               <a href="/#brojke" className="text-link">
-                Pogledaj šta to znači u brojkama <Arrow />
+                Pogledajte šta to znači u brojkama <Arrow />
               </a>
             </Reveal>
           </div>
