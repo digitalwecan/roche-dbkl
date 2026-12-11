@@ -6,17 +6,17 @@ const STATS = [
   {
     target: 20,
     unit: "godina",
-    desc: "bez inovacije na pozitivnoj listi. Dve decenije bez novih terapijskih opcija za pacijente s agresivnim limfomom.",
+    desc: "bez inovativne terapije na pozitivnoj listi lekova. Dve decenije bez novih terapijskih opcija za pacijente s agresivnim limfomom.",
   },
   {
     target: 40,
     unit: "%",
-    desc: "pacijenata ne odgovori na prvu liniju terapije ili doživi relaps — svaki drugi ili treći čovek bez prave zaštite.",
+    desc: "pacijenata ne odgovori na prvu liniju terapije ili doživi povratak bolesti — svaki drugi ili treći čovek bez prave zaštite.",
   },
   {
     target: 1,
     unit: "jedina šansa",
-    desc: "Prva terapija je jedina u kojoj organizam ima snagu i resurse za pravi odgovor. Propuštena — ne vraća se.",
+    desc: "Prva terapija je jedina u kojoj organizam ima snagu i resurse za pravi odgovor.",
   },
 ];
 
@@ -121,8 +121,8 @@ export default function Urgency() {
               fontSize: 38, lineHeight: 1.4,
               color: "rgba(243,235,221,.82)",
             }}>
-              Dok vreme prolazi, bolest ne čeka. Svaki relaps je teži za lečenje,
-              razorniji po organizam i skuplji za sistem.
+              Dok vreme prolazi, bolest ne čeka. Svaki povratak bolesti je teži za lečenje
+              i skuplji za sistem.
             </p>
             <p style={{
               fontFamily: FONT.serif, fontStyle: "italic",

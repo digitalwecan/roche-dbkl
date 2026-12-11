@@ -64,15 +64,15 @@ function InfoCard({ title, text, bg, rotate }) {
 const TOOLTIPS = {
   diag:  { x: 10,  y: 82,  text: "Pacijent dobija dijagnozu DBKL. Od ovog trenutka brzina reakcije počinje da odlučuje o ishodu lečenja." },
   line1: { x: 330, y: 82,  text: "Ključni momenat — izbor terapije ovde najviše utiče na konačni ishod. Odlaganje ili loš izbor smanjuje šanse." },
-  rem:   { x: 848, y: 108, text: "Pravovremeno i savremeno lečenje otvara put ka dugotrajnoj remisiji i normalnom kvalitetu života." },
-  rel:   { x: 848, y: 175, text: "Neadekvatna terapija povećava rizik od relapsa — bolest se vraća teža i otpornija na lečenje." },
+  rem:   { x: 848, y: 108, text: "Pravovremeno i savremeno lečenje otvara put ka dugotrajnom odsustvu bolesti i normalnom kvalitetu života." },
+  rel:   { x: 848, y: 175, text: "Neadekvatna terapija povećava rizik od povratka bolesti — a ona se vraća teža i otpornija na lečenje." },
 };
 
 /*
   ViewBox: 1200 × 340, srednja linija y=170.
   Razcep počinje odmah na čvoru "Prva linija terapije" (x=460).
-  Remisija: y = 170 - 90 = 80  (gore)
-  Relaps:   y = 170 + 90 = 260 (dole) — ista apsolutna udaljenost od centra
+  Odsustvo bolesti: y = 170 - 90 = 80  (gore)
+  Povratak bolesti: y = 170 + 90 = 260 (dole) — ista apsolutna udaljenost od centra
 */
 function PatientPath({ shown }) {
   const mainRef  = useRef(null);
@@ -107,8 +107,8 @@ function PatientPath({ shown }) {
     };
 
     draw(mainRef,  200,  900);   /* Dijagnoza → Prva linija */
-    draw(upRef,   1100, 1000);   /* → Remisija */
-    draw(downRef, 1100,  800);   /* → Relaps   */
+    draw(upRef,   1100, 1000);   /* → Odsustvo bolesti */
+    draw(downRef, 1100,  800);   /* → Povratak bolesti */
 
     reveal(diagRef,  300);
     reveal(line1Ref, 1050);
@@ -162,7 +162,7 @@ function PatientPath({ shown }) {
         </text>
       </g>
 
-      {/* ── Remisija (gore, y=80) ── */}
+      {/* ── Odsustvo bolesti (gore, y=80) ── */}
       <g ref={remRef} style={{ opacity: 0, transition: "opacity 0.6s ease", cursor: "pointer" }}
         onMouseEnter={() => setHovered("rem")} onMouseLeave={() => setHovered(null)}>
         <circle cx="1100" cy="80" r="26" fill={C.lime} fillOpacity="0.1" />
@@ -170,11 +170,11 @@ function PatientPath({ shown }) {
         <circle cx="1100" cy="80" r="9"  fill={C.lime}
           style={{ filter: hovered === "rem" ? "drop-shadow(0 0 12px rgba(168,211,0,.9))" : "none", transition: "filter .2s" }} />
         <text x="990" y="50" textAnchor="middle" fontFamily={serif} fontSize="18" fontWeight="700" fill={C.limeDeep}>
-          Remisija
+          Odsustvo bolesti
         </text>
       </g>
 
-      {/* ── Relaps (dole, y=260) — ista udaljenost od centra kao Remisija ── */}
+      {/* ── Povratak bolesti (dole, y=260) — ista udaljenost od centra ── */}
       <g ref={relRef} style={{ opacity: 0, transition: "opacity 0.5s ease", cursor: "pointer" }}
         onMouseEnter={() => setHovered("rel")} onMouseLeave={() => setHovered(null)}>
         <circle cx="1100" cy="260" r="22" fill="transparent" />
@@ -182,7 +182,7 @@ function PatientPath({ shown }) {
           style={{ filter: hovered === "rel" ? "drop-shadow(0 0 8px rgba(217,199,174,.85))" : "none", transition: "filter .2s" }} />
         <circle cx="1100" cy="260" r="5" fill={C.brown} fillOpacity="0.5" style={{ pointerEvents: "none" }} />
         <text x="990" y="294" textAnchor="middle" fontFamily={serif} fontSize="17" fontWeight="600" fill={C.brown} fillOpacity="0.65">
-          Relaps
+          Povratak bolesti
         </text>
       </g>
 

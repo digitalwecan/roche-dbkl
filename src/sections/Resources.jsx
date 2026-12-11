@@ -21,12 +21,6 @@ const CARDS = [
     href: "#",
   },
   {
-    img: `linear-gradient(135deg, #ddd0be 0%, #c8b89e 100%)`,
-    title: "medinfo.rs",
-    desc: "Pristupačni stručni članci o limfomu i lečenju.",
-    href: "#",
-  },
-  {
     img: `linear-gradient(135deg, #16170F 0%, #2a2d1a 100%)`,
     title: "Novinski članak o kampanji",
     desc: "Medijska pokrivenost kampanje i odaziv javnosti na inicijativu za pravovremeno lečenje.",
@@ -64,9 +58,10 @@ export default function Resources() {
         </div>
 
         {/* Grid kartica */}
-        <div className="res-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div className="res-grid" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 24 }}>
           {CARDS.map((card, i) => (
             <div key={i} className="res-card" style={{
+              flex: "0 1 calc((100% - 48px) / 3)",
               background: C.cream,
               borderRadius: 20,
               border: `1px solid ${C.beige}`,

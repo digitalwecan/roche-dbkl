@@ -76,7 +76,7 @@ export default function Hero() {
           margin: "14px 0 0", maxWidth: 510,
         }}>
           Posle dve decenije zastoja, pravovremeno i savremeno lečenje agresivnog
-          limfoma (DBKL) može da otvori put ka dugotrajnoj remisiji.
+          limfoma (DBKL) može da otvori put ka dugotrajnom odsustvu bolesti.
         </p>
 
         {/* CTA dugmad */}
