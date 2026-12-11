@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Reveal, Eyebrow } from "../components/shared.jsx";
+import { Reveal } from "../components/shared.jsx";
 
 const QA = [
   ["Šta je DBKL i koliko je čest?", "Difuzni B-krupnoćelijski limfom je najčešći agresivni oblik limfoma. Više o samoj bolesti pročitajte u sekciji „Šta je DBKL\"."],
@@ -12,11 +12,10 @@ export default function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="pitanja" className="section faq">
+    <section id="pitanja" className="section faq grain grain--soft">
       <div className="container faq-grid">
         <Reveal className="faq-head">
-          <Eyebrow>Pitanja</Eyebrow>
-          <h2 className="h-section">Česta pitanja</h2>
+          <h2 className="h-section">Česta <em>pitanja</em></h2>
         </Reveal>
 
         <Reveal className="faq-list" delay={120}>

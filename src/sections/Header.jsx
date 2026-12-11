@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { C } from "../theme/theme.js";
-import { Ribbon, Arrow } from "../components/shared.jsx";
+import { Arrow } from "../components/shared.jsx";
 
 export const NAV = [
   ["O bolesti", "#o-bolesti"],
@@ -41,9 +40,11 @@ export default function Header() {
   return (
     <header className={`site-header ${scrolled || open ? "is-light" : ""} ${open ? "menu-open" : ""}`}>
       <div className="nav-shell">
-        <a href="#top" className="brand" onClick={close}>
-          <span className="brand__mark"><Ribbon size={20} color={C.lime} /></span>
-          <span className="brand__name">Dajmo zeleno svetlo</span>
+        <a href="#top" className="brand" onClick={close} aria-label="Dajmo zeleno svetlo — na vrh">
+          <span className="lockup">
+            <span className="lockup__a">Dajmo</span>
+            <span className="lockup__b">zeleno svetlo</span>
+          </span>
         </a>
 
         <nav className="nav-links" aria-label="Glavna navigacija">

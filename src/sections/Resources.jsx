@@ -1,6 +1,6 @@
 import React from "react";
 import { C } from "../theme/theme.js";
-import { Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
+import { Reveal, Arrow, Ribbon } from "../components/shared.jsx";
 
 const CARDS = [
   {
@@ -50,8 +50,7 @@ export default function Resources() {
     <section id="resursi" className="section resources">
       <div className="container">
         <Reveal className="sec-head">
-          <Eyebrow>Resursi</Eyebrow>
-          <h2 className="h-section">Proverene informacije i izvori</h2>
+          <h2 className="h-section">Proverene informacije <em>i izvori</em></h2>
           <p className="lead">Medijski prilozi i provereni izvori o DBKL-u i savremenom lečenju.</p>
         </Reveal>
 

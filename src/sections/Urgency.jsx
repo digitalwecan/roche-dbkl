@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useReveal, Reveal, Eyebrow } from "../components/shared.jsx";
+import { useReveal, Reveal } from "../components/shared.jsx";
 
 const STATS = [
   {
@@ -51,15 +51,10 @@ export default function Urgency() {
   return (
     <section id="brojke" className="section urgency grain">
       <div className="container">
-        <Reveal className="sec-head" style={{ marginBottom: "clamp(32px, 4vw, 48px)" }}>
-          <Eyebrow dark>U brojkama</Eyebrow>
-        </Reveal>
-
         <div ref={gridRef} className="stat-grid">
           {STATS.map((stat, i) => (
             <div key={i} className={`rv ${gridShown ? "is-in" : ""}`} style={{ "--d": `${i * 120}ms` }}>
               <div className="stat-card">
-                <span className="stat-card__index">0{i + 1}</span>
                 <div className="stat-card__num">{counts[i]}</div>
                 <div className="stat-card__unit">{stat.unit}</div>
                 <p className="stat-card__desc">{stat.desc}</p>
@@ -69,12 +64,11 @@ export default function Urgency() {
         </div>
 
         <Reveal className="statement">
-          <div className="statement__mark" />
           <p>
             Dok vreme prolazi, bolest ne čeka. Svaki povratak bolesti je teži za lečenje
             i skuplji za sistem.
           </p>
-          <p>Zato prvi trenutak odlučuje.</p>
+          <p className="statement__em">Zato prvi trenutak odlučuje.</p>
         </Reveal>
       </div>
     </section>

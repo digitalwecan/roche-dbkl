@@ -35,11 +35,6 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
   );
 }
 
-/* ---- mala oznaka iznad naslova ---- */
-export function Eyebrow({ children, dark }) {
-  return <span className={`eyebrow ${dark ? "eyebrow--dark" : ""}`}>{children}</span>;
-}
-
 /* ---- strelica (ikonica za dugmad i linkove) ---- */
 export function Arrow({ size = 16 }) {
   return (

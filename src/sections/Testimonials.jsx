@@ -1,14 +1,14 @@
 import React from "react";
 import { C } from "../theme/theme.js";
-import { Reveal, Eyebrow, Ribbon } from "../components/shared.jsx";
+import { Reveal, Ribbon } from "../components/shared.jsx";
 
 export default function Testimonials() {
   return (
-    <section id="price" className="section stories">
+    <section id="price" className="section stories grain">
+      <span className="stories__quote" aria-hidden="true">”</span>
       <div className="container">
         <Reveal className="sec-head">
-          <Eyebrow>Priče</Eyebrow>
-          <h2 className="h-section">Iza svakog broja stoji život</h2>
+          <h2 className="h-section">Iza svakog broja <em>stoji život</em></h2>
           <p className="lead">
             Priče ljudi koji su prošli kroz dijagnozu DBKL-a i njihovih lekara — o tome šta znači dobiti šansu na vreme.
           </p>

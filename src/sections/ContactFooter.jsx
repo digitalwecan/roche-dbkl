@@ -39,6 +39,7 @@ export default function ContactFooter() {
           </div>
         </div>
 
+        <div className="hairline" />
         <div className="foot-bottom">
           <p className="foot-disclaimer">
             Ova stranica ima informativni karakter i ne predstavlja medicinski savet.

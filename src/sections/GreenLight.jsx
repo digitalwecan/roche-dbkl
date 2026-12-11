@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { C } from "../theme/theme.js";
-import { Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
+import { Reveal, Arrow, Ribbon } from "../components/shared.jsx";
 
 export default function GreenLight({ count, onLight }) {
   const [lit, setLit] = useState(false);
@@ -26,9 +26,8 @@ export default function GreenLight({ count, onLight }) {
         </Reveal>
 
         <Reveal delay={120}>
-          <Eyebrow dark>Podrži kampanju</Eyebrow>
-          <h2 className="h-section h-section--light" style={{ color: lit ? C.lime : undefined, transition: "color .6s ease" }}>
-            Daj zeleno svetlo
+          <h2 className={`h-section h-section--light ${lit ? "is-lit" : ""}`}>
+            Daj <em>zeleno svetlo</em>
           </h2>
           <p className="gl-sub">Zajedno topimo led i otvaramo put.</p>
           <p className="gl-text">

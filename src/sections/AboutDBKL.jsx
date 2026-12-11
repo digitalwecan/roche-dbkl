@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { C, FONT } from "../theme/theme.js";
-import { useReveal, Reveal, Eyebrow, Arrow, Ribbon } from "../components/shared.jsx";
+import { useReveal, Reveal, Arrow, Ribbon } from "../components/shared.jsx";
 
 const CARDS = [
   {
@@ -20,13 +20,10 @@ const CARDS = [
   },
 ];
 
-function InfoCard({ index, title, text, bg }) {
+function InfoCard({ title, text, bg }) {
   return (
     <article className="dbkl-card" style={{ background: bg }}>
-      <div className="dbkl-card__top">
-        <span className="dbkl-card__num">0{index + 1}</span>
-        <span className="dbkl-card__ribbon"><Ribbon size={26} color={C.brown} /></span>
-      </div>
+      <span className="dbkl-card__ribbon"><Ribbon size={30} color={C.brown} /></span>
       <h3>{title}</h3>
       <p>{text}</p>
     </article>
@@ -293,17 +290,16 @@ export default function AboutDBKL() {
   return (
     <>
       {/* ════ Deo 1: Šta je DBKL ════ */}
-      <section id="o-bolesti" className="section about">
+      <section id="o-bolesti" className="section about grain grain--soft">
         <div className="container">
           <Reveal className="sec-head">
-            <Eyebrow>O bolesti</Eyebrow>
-            <h2 className="h-section">Šta je DBKL i zašto vreme odlučuje</h2>
+            <h2 className="h-section">Šta je DBKL i <em>zašto vreme odlučuje</em></h2>
           </Reveal>
 
           <div className="dbkl-cards">
             {CARDS.map((card, i) => (
               <Reveal key={i} delay={i * 110}>
-                <InfoCard index={i} {...card} />
+                <InfoCard {...card} />
               </Reveal>
             ))}
           </div>
@@ -320,8 +316,7 @@ export default function AboutDBKL() {
       <section id="put-pacijenta" className="section path-section">
         <div className="container">
           <Reveal className="sec-head">
-            <Eyebrow>Tok lečenja</Eyebrow>
-            <h2 className="h-section">Put pacijenta</h2>
+            <h2 className="h-section">Put <em>pacijenta</em></h2>
             <p className="lead lead--serif">Prvi izbor terapije najviše određuje na koju stranu vodi put.</p>
           </Reveal>
 

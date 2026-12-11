@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { Arrow, Eyebrow } from "../components/shared.jsx";
+import { Arrow } from "../components/shared.jsx";
 
 export default function Hero({ count }) {
   const bgRef = useRef(null);
@@ -33,10 +33,6 @@ export default function Hero({ count }) {
       <div className="hero__shade" />
 
       <div className="container hero__inner">
-        <div className="rv-load" style={{ "--d": "100ms" }}>
-          <Eyebrow dark>Kampanja podizanja svesti o DBKL-u</Eyebrow>
-        </div>
-
         <h1 className="hero-h1 rv-load" style={{ "--d": "200ms" }}>
           <span className="hero-h1__line">Dajmo</span>
           <span className="hero-stroke">zeleno svetlo</span>
