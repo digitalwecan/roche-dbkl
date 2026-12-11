@@ -5,6 +5,8 @@ import { Arrow } from "../components/shared.jsx";
 import PostCard from "./PostCard.jsx";
 import { POSTS } from "./posts.js";
 
+const BLOG_U_IZRADI = true;
+
 // [1] u tekstu → mala oznaka koja vodi na izvor na dnu
 const withCites = (html, hasSources) =>
   hasSources ? html.replace(/\[(\d+)\]/g, '<a class="cite" href="#izvor-$1" aria-label="Izvor $1">$1</a>') : html;
@@ -66,20 +68,28 @@ export default function BlogPage({ post }) {
               Svi tekstovi
             </a>
             <h1 className="article-title">{post.title}</h1>
-            <p className="article-meta">{post.readingMinutes} min čitanja</p>
+            {!BLOG_U_IZRADI && <p className="article-meta">{post.readingMinutes} min čitanja</p>}
           </header>
 
           <figure className="article-cover rv-load" style={{ "--d": "120ms" }}>
             <img src={post.cover} alt={post.title} width="1600" height="900" />
           </figure>
 
-          <article className="article-body">
-            <p className="article-lead" dangerouslySetInnerHTML={{ __html: post.lead }} />
-            {post.blocks.map((b, i) => <Block key={i} b={b} hasSources={hasSources} />)}
-          </article>
+          {/* Tekstovi čekaju odobrenje klijenta: sadržaj ostaje u src/content/blog/*.json,
+              a ovde se privremeno prikazuje samo poruka. Za povratak: BLOG_U_IZRADI = false. */}
+          {BLOG_U_IZRADI ? (
+            <article className="article-body">
+              <p className="article-lead">Blog je trenutno u izradi.</p>
+            </article>
+          ) : (
+            <article className="article-body">
+              <p className="article-lead" dangerouslySetInnerHTML={{ __html: post.lead }} />
+              {post.blocks.map((b, i) => <Block key={i} b={b} hasSources={hasSources} />)}
+            </article>
+          )}
         </div>
 
-        {others.length > 0 && (
+        {!BLOG_U_IZRADI && others.length > 0 && (
           <section className="more-posts">
             <div className="container">
               <h2 className="h-section">Pročitajte <em>još</em></h2>
