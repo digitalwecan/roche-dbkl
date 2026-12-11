@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const POSTS = path.join(ROOT, "src", "content", "blog");
-const SITE = (process.env.SITE_URL || "https://roche-dbkl.vercel.app").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://dajmozelenosvetlo.rs").replace(/\/$/, "");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const shorten = (s, n = 158) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "").replace(/[.,;:!?]$/, "") + "…" : s);
