@@ -11,7 +11,8 @@ export default function PostCard({ post }) {
       <div className="post-card__body">
         <span className="post-card__meta">{post.readingMinutes} min čitanja</span>
         <h3 className="post-card__title">{post.title}</h3>
-        <p className="post-card__excerpt">{post.excerpt}</p>
+        {/* Privremeno dok klijent ne odobri tekstove; vratiti: {post.excerpt} */}
+        <p className="post-card__excerpt">Blog je u izradi.</p>
         <span className="post-card__link">Pročitajte tekst <Arrow size={15} /></span>
       </div>
     </a>
