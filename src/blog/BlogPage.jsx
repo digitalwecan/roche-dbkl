@@ -3,9 +3,7 @@ import Header from "../sections/Header.jsx";
 import ContactFooter from "../sections/ContactFooter.jsx";
 import { Arrow } from "../components/shared.jsx";
 import PostCard from "./PostCard.jsx";
-import { POSTS } from "./posts.js";
-
-const BLOG_U_IZRADI = true;
+import { POSTS, isLive } from "./posts.js";
 
 // [1] u tekstu → mala oznaka koja vodi na izvor na dnu
 const withCites = (html, hasSources) =>
@@ -54,6 +52,7 @@ export default function BlogPage({ post }) {
     document.title = `${post.title} — Dajmo zeleno svetlo`;
   }, [post]);
 
+  const BLOG_U_IZRADI = !isLive(post);
   const hasSources = post.blocks.some((b) => b.t === "sources");
   const others = POSTS.filter((p) => p.slug !== post.slug);
 
@@ -76,7 +75,7 @@ export default function BlogPage({ post }) {
           </figure>
 
           {/* Tekstovi čekaju odobrenje klijenta: sadržaj ostaje u src/content/blog/*.json,
-              a ovde se privremeno prikazuje samo poruka. Za povratak: BLOG_U_IZRADI = false. */}
+              a ovde se privremeno prikazuje samo poruka. Odobreni blogovi se dodaju u ODOBRENI u posts.js. */}
           {BLOG_U_IZRADI ? (
             <article className="article-body">
               <p className="article-lead">Blog je trenutno u izradi.</p>
